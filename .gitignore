@@ -28,3 +28,5 @@ motion-production/*.wav
 motion-production/*.mp4
 motion-production/*.log
 motion-production/qa_frames/
+motion-production/narration_clips_male*/
+public/preview-narration.html

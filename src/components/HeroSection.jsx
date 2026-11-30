@@ -25,16 +25,16 @@ const ROLE_ICONS = {
 
 const ROLE_VIDEO_STATUS = {
   teacher: {
-    badge: '교사 · 교육과정 담당자용 · 01:08 Full HD',
-    desc: '204→192 감축 · 보통 -20▼ / 전문 +80▲ · 한국사 감축 불가 스포트라이트 · 출석 2/3·성취 40% 보장지도',
+    badge: '교사 · 교육과정 담당자용 · 01:08 Full HD · 남성 나레이션',
+    desc: '204→192 감축 · 보통 -20▼ / 전문 +80▲ · 한국사 감축 불가 스포트라이트 · 출석 2/3·성취 40% 보장지도 (남성 성우 나레이션 + BGM·SFX)',
   },
   student: {
     badge: '교사편 선공개 재생 중 · 학생/학부모편 기준 문서 완료',
-    desc: '학생·학부모용 65초 영상 제작 기준서(8개 씬 스토리보드)가 준비되어 있으며, 현재 메인에서는 교사편을 바로 감상하실 수 있습니다.',
+    desc: '학생·학부모용 65초 영상 제작 기준서(8개 씬 스토리보드)가 준비되어 있으며, 현재 메인에서는 교사편(남성 나레이션)을 바로 감상하실 수 있습니다.',
   },
   industry: {
     badge: '교사편 선공개 재생 중 · 산업체편 기준 문서 완료',
-    desc: '협약 산업체용 60초 영상 제작 기준서(7개 씬 스토리보드)가 준비되어 있으며, 현재 메인에서는 교사편을 바로 감상하실 수 있습니다.',
+    desc: '협약 산업체용 60초 영상 제작 기준서(7개 씬 스토리보드)가 준비되어 있으며, 현재 메인에서는 교사편(남성 나레이션)을 바로 감상하실 수 있습니다.',
   },
 };
 
@@ -52,7 +52,7 @@ export default function HeroSection({ roleMode, setRoleMode, onNotify }) {
       v.currentTime = 0;
       v.play().catch(() => {});
       setIsMuted(false);
-      onNotify?.('BGM과 증감·강조 이펙트 음원을 켜고 처음부터 재생합니다.');
+      onNotify?.('남성 나레이션과 BGM·이펙트 음원을 켜고 처음부터 재생합니다.');
     } else {
       v.muted = true;
       setIsMuted(true);
@@ -203,7 +203,7 @@ export default function HeroSection({ roleMode, setRoleMode, onNotify }) {
                 {isMuted ? (
                   <>
                     <VolumeX className="w-3.5 h-3.5" />
-                    <span>소리 켜고 처음부터 보기 (BGM + SFX)</span>
+                    <span>소리 켜고 처음부터 보기 (남성 나레이션 + BGM)</span>
                   </>
                 ) : (
                   <>
@@ -240,7 +240,7 @@ export default function HeroSection({ roleMode, setRoleMode, onNotify }) {
               onVolumeChange={(e) => setIsMuted(e.currentTarget.muted)}
               className="w-full h-full object-contain"
             >
-              <source src="./videos/teacher-curriculum-motion-2022.mp4" type="video/mp4" />
+              <source src="./videos/teacher-curriculum-motion-2022-narrated-male.mp4" type="video/mp4" />
               브라우저가 HTML5 동영상을 지원하지 않습니다. 아래 MP4 다운로드 버튼을 이용해 주세요.
             </video>
           </div>
@@ -252,13 +252,13 @@ export default function HeroSection({ roleMode, setRoleMode, onNotify }) {
             </p>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <a
-                href="./videos/teacher-curriculum-motion-2022.mp4"
-                download="마이스터고_2022총론_교사담당자_모션그래픽.mp4"
-                onClick={() => onNotify?.('교사·담당자용 1080p 모션그래픽 MP4 다운로드를 시작합니다.')}
+                href="./videos/teacher-curriculum-motion-2022-narrated-male.mp4"
+                download="마이스터고_2022총론_교사담당자_남성나레이션.mp4"
+                onClick={() => onNotify?.('교사·담당자용 1080p 모션그래픽(남성 나레이션) MP4 다운로드를 시작합니다.')}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[12.5px] font-bold transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-[#60A5FA]" />
-                <span>MP4 저장</span>
+                <span>MP4 저장 (나레이션)</span>
               </a>
               <a
                 href="./downloads/meister-motion-video-spec-2022.md"
