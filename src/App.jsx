@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Layers, Play, Download } from 'lucide-react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import VideoShowcase from './components/VideoShowcase';
 import OverviewSection from './components/OverviewSection';
 import CreditAnalyzer from './components/CreditAnalyzer';
 import CurriculumDesigner from './components/CurriculumDesigner';
@@ -28,7 +27,6 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection roleMode={roleMode} setRoleMode={setRoleMode} onNotify={handleNotify} />
-        <VideoShowcase roleMode={roleMode} onNotify={handleNotify} />
         <OverviewSection roleMode={roleMode} />
         <CreditAnalyzer />
         <CurriculumDesigner onNotify={handleNotify} />
