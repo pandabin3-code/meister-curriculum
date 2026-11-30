@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2022 개정 교육과정 총론 × 마이스터고 | 모션그래픽 발표자료</title>
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <style>
+      :root {
+        --blue: #3182F6;
+        --blue-light: #60A5FA;
+        --blue-soft: #E8F3FF;
+        --green: #00C471;
+        --indigo: #6366F1;
+        --amber: #F59E0B;
+        --ink: #191F28;
+        --sub: #4E5968;
+        --muted: #8B95A1;
+        --dark: #0D1321;
+        --dark-card: rgba(255, 255, 255, 0.06);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+        background: #0B101B;
+        color: #191F28;
+        word-break: keep-all;
+        user-select: none;
+      }
+
+      .deck {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* Top progress bar */
+      .progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: rgba(148, 163, 184, 0.18);
+        z-index: 60;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 10%;
+        background: linear-gradient(90deg, #3182F6, #00C471);
+        transition: width 0.55s var(--ease);
+      }
+
+      /* Slide base */
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 56px 48px 92px;
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.97) translateY(20px);
+        transition: opacity 0.65s var(--ease), transform 0.72s var(--ease);
+        overflow: hidden;
+      }
+      .slide.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: scale(1) translateY(0);
+        z-index: 10;
+      }
+      .slide.prev-exit {
+        opacity: 0;
+        transform: scale(1.03) translateY(-18px);
+      }
+
+      .slide-dark {
+        background: radial-gradient(circle at 20% 20%, #152544 0%, #0D1321 55%, #070B14 100%);
+        color: #FFFFFF;
+      }
+      .slide-light {
+        background: linear-gradient(160deg, #FFFFFF 0%, #F4F7FB 100%);
+        color: #191F28;
+      }
+
+      .slide-inner {
+        position: relative;
+        z-index: 5;
+        width: 100%;
+        max-width: 1120px;
+      }
+
+      /* Ambient Motion Orbs */
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+        opacity: 0.45;
+        animation: floatOrb 10s ease-in-out infinite alternate;
+      }
+      .orb-1 { width: 420px; height: 420px; background: #3182F6; top: -110px; right: -80px; }
+      .orb-2 { width: 340px; height: 340px; background: #00C471; bottom: -100px; left: -60px; animation-delay: -4s; }
+      .orb-3 { width: 280px; height: 280px; background: #6366F1; top: 30%; left: 55%; animation-delay: -2s; opacity: 0.25; }
+
+      @keyframes floatOrb {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(28px, -24px) scale(1.1); }
+      }
+
+      /* Kinetic Stagger Animations */
+      [data-anim] {
+        opacity: 0;
+        transition: opacity 0.7s var(--ease), transform 0.78s var(--ease);
+        transition-delay: var(--d, 0ms);
+      }
+      [data-anim="up"] { transform: translateY(34px); }
+      [data-anim="scale"] { transform: scale(0.9); }
+      [data-anim="left"] { transform: translateX(-32px); }
+      [data-anim="right"] { transform: translateX(32px); }
+
+      .slide.active [data-anim] {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+
+      /* Animated bar width */
+      .anim-bar {
+        width: 0 !important;
+        transition: width 1.1s var(--ease);
+        transition-delay: var(--d, 220ms);
+      }
+      .slide.active .anim-bar {
+        width: var(--w) !important;
+      }
+
+      /* Typography */
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin-bottom: 18px;
+      }
+      .eyebrow-dark { background: rgba(49, 130, 246, 0.2); color: #93C5FD; border: 1px solid rgba(96, 165, 250, 0.3); }
+      .eyebrow-light { background: #E8F3FF; color: #1B64DA; }
+
+      .hero-title {
+        font-size: clamp(36px, 5.2vw, 66px);
+        font-weight: 900;
+        letter-spacing: -0.035em;
+        line-height: 1.16;
+        margin-bottom: 20px;
+      }
+      .slide-title {
+        font-size: clamp(28px, 3.6vw, 46px);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+      .slide-desc {
+        font-size: clamp(15px, 1.5vw, 19px);
+        line-height: 1.6;
+        opacity: 0.78;
+        max-width: 780px;
+      }
+      .grad-text {
+        background: linear-gradient(95deg, #60A5FA 0%, #3182F6 45%, #34D399 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .num { font-variant-numeric: tabular-nums; }
+
+      /* Cards & Grids */
+      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+        padding: 24px;
+        backdrop-filter: blur(14px);
+      }
+      .light-card {
+        background: #FFFFFF;
+        border: 1px solid rgba(0, 27, 55, 0.07);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 8px 30px rgba(0, 27, 55, 0.05);
+      }
+
+      /* Stacked 192 Credit Bar */
+      .credit-bar-wrap {
+        display: flex;
+        height: 68px;
+        border-radius: 20px;
+        padding: 6px;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        margin: 26px 0 22px;
+      }
+      .credit-seg {
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #FFFFFF;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      /* Race comparison bars */
+      .race-track {
+        height: 16px;
+        border-radius: 999px;
+        background: #E5E8EB;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .race-fill {
+        height: 100%;
+        border-radius: 999px;
+      }
+
+      /* Interactive Track Tabs on Slide 7 */
+      .track-tabs {
+        display: inline-flex;
+        padding: 6px;
+        border-radius: 18px;
+        background: #E5E8EB;
+        gap: 6px;
+        margin: 18px 0 22px;
+      }
+      .track-tab {
+        border: none;
+        padding: 11px 22px;
+        border-radius: 13px;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        color: #4E5968;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.25s var(--ease);
+      }
+      .track-tab.active {
+        background: #191F28;
+        color: #FFFFFF;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      }
+
+      /* Animated SVG dash flow */
+      .flow-line {
+        stroke-dasharray: 8 8;
+        animation: dashFlow 1.6s linear infinite;
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -32; }
+      }
+
+      /* Pulse ring for gauge */
+      @keyframes pulseRing {
+        0%, 100% { transform: scale(1); opacity: 0.7; }
+        50% { transform: scale(1.06); opacity: 1; }
+      }
+      .pulse-ring { animation: pulseRing 2.6s ease-in-out infinite; }
+
+      /* Floating Presenter Dock */
+      .dock {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 70;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(25, 31, 40, 0.84);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(18px);
+        color: #FFFFFF;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      }
+      .dock button, .dock a {
+        border: none;
+        background: transparent;
+        color: #E2E8F0;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+      .dock button:hover, .dock a:hover {
+        background: rgba(255, 255, 255, 0.14);
+        color: #FFFFFF;
+      }
+      .dock .dock-primary {
+        background: #3182F6;
+        color: #FFFFFF;
+      }
+      .dock .dock-primary:hover { background: #1B64DA; }
+      .dock-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+      .dock-counter { font-size: 13px; font-weight: 800; padding: 0 8px; color: #93C5FD; min-width: 68px; text-align: center; white-space: nowrap; flex-shrink: 0; }
+
+      /* Slide Overview Grid Overlay */
+      .overview-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(11, 16, 27, 0.92);
+        backdrop-filter: blur(18px);
+        display: none;
+        flex-direction: column;
+        padding: 36px 48px;
+        overflow-y: auto;
+      }
+      .overview-modal.open { display: flex; }
+      .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+      }
+      .overview-item {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        padding: 18px;
+        color: #FFFFFF;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.2s var(--ease), border-color 0.2s;
+      }
+      .overview-item:hover { transform: translateY(-4px); border-color: #3182F6; }
+      .overview-item.current { border-color: #3182F6; background: rgba(49, 130, 246, 0.22); }
+
+      /* Presenter Notes Drawer */
+      .notes-drawer {
+        position: fixed;
+        bottom: 84px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        width: min(760px, 92vw);
+        background: rgba(15, 23, 42, 0.94);
+        color: #E2E8F0;
+        border: 1px solid rgba(96, 165, 250, 0.35);
+        border-radius: 20px;
+        padding: 16px 22px;
+        font-size: 14px;
+        line-height: 1.6;
+        z-index: 65;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+      }
+      .notes-drawer.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      @media (max-width: 860px) {
+        .slide { padding: 32px 20px 90px; overflow-y: auto; align-items: flex-start; }
+        .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+        .dock { width: 94vw; justify-content: center; flex-wrap: wrap; border-radius: 22px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <main class="deck" id="deck">
+      <!-- SLIDE 1: KINETIC HERO -->
+      <section
+        class="slide slide-dark active"
+        data-title="표지 · 2022 총론 × 마이스터고"
+        data-note="안녕하세요! 오늘은 복잡한 2022 개정 교육과정 총론을 마이스터고 현장에 맞게 10장으로 명쾌하게 풀어드리겠습니다. 키보드 좌우 화살표나 스페이스바로 넘겨 보세요."
+      >
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="slide-inner">
+          <div class="eyebrow eyebrow-dark" data-anim="up" style="--d:60ms">
+            <span>●</span> 교육부 고시 제2022-33호 · 산업수요 맞춤형 고등학교
+          </div>
+          <h1 class="hero-title" data-anim="up" style="--d:160ms">
+            2022 개정 교육과정 총론,<br />
+            <span class="grad-text">마이스터고의 언어로</span><br />
+            다시 설계하다
+          </h1>
+          <p class="slide-desc" data-anim="up" style="--d:260ms">
+            처음 보는 교사·학생·학부모·산업체 담당자도 192학점 구조와 6대 법정 자율권을 10분 만에 이해하는 인터랙티브 모션 브리핑
+          </p>
+
+          <div class="grid-4" style="margin-top:42px;">
+            <div class="glass-card" data-anim="scale" style="--d:360ms">
+              <div style="font-size:12px; color:#93C5FD; font-weight:700;">졸업 기준</div>
+              <div class="num" style="font-size:38px; font-weight:900; margin-top:4px;"><span data-count="192">0</span><span style="font-size:16px; opacity:0.7;">학점</span></div>
+              <div style="font-size:12.5px; opacity:0.68; margin-top:4px;">교과 174 + 창체 18</div>
+            </div>
+            <div class="glass-card" data-anim="scale" style="--d:440ms">
+              <div style="font-size:12px; color:#60A5FA; font-weight:700;">보통교과 필수</div>
+              <div class="num" style="font-size:38px; font-weight:900; margin-top:4px;"><span data-count="64">0</span><span style="font-size:16px; opacity:0.7;">학점</span></div>
+              <div style="font-size:12.5px; opacity:0.68; margin-top:4px;">국수영24 · 사과12 통합</div>
+            </div>
+            <div class="glass-card" data-anim="scale" style="--d:520ms">
+              <div style="font-size:12px; color:#34D399; font-weight:700;">전문교과 필수</div>
+              <div class="num" style="font-size:38px; font-weight:900; margin-top:4px;"><span data-count="80">0</span><span style="font-size:16px; opacity:0.7;">학점+</span></div>
+              <div style="font-size:12.5px; opacity:0.68; margin-top:4px;">NCS 능력단위·초과허용</div>
+            </div>
+            <div class="glass-card" data-anim="scale" style="--d:600ms">
+              <div style="font-size:12px; color:#A5B4FC; font-weight:700;">자율 이수</div>
+              <div class="num" style="font-size:38px; font-weight:900; margin-top:4px;"><span data-count="30">0</span><span style="font-size:16px; opacity:0.7;">학점</span></div>
+              <div style="font-size:12.5px; opacity:0.68; margin-top:4px;">세부전공·부전공·산학</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: 2015 vs 2022 PARADIGM SHIFT -->
+      <section
+        class="slide slide-light"
+        data-title="패러다임 전환 · 단위제 → 학점제"
+        data-note="가장 먼저 알아야 할 변화는 '단위'가 '학점'으로 바뀐 점입니다. 총 이수량이 204단위에서 192학점으로, 1학점 수업량이 17회에서 16회로 적정화되었습니다."
+      >
+        <div class="slide-inner">
+          <div class="eyebrow eyebrow-light" data-anim="up" style="--d:50ms">01 · PARADIGM SHIFT</div>
+          <h2 class="slide-title" data-anim="up" style="--d:130ms">
+            204단위에서 <span style="color:#3182F6;">192학점</span>으로,<br />
+            수업의 문법이 완전히 바뀝니다
+          </h2>
+          <p class="slide-desc" data-anim="up" style="--d:210ms">
+            단순한 숫자 축소가 아닙니다. 학기 단위 완결형 이수와 학생 맞춤형 선택으로 교육과정의 중심축이 이동합니다.
+          </p>
+
+          <div class="grid-3" style="margin-top:34px;">
+            <div class="light-card" data-anim="up" style="--d:300ms">
+              <div style="font-size:13px; font-weight:800; color:#8B95A1;">총 이수 기준 (3년)</div>
+              <div style="display:flex; align-items:baseline; gap:12px; margin:16px 0;">
+                <span class="num" style="font-size:24px; color:#B0B8C1; text-decoration:line-through;">204단위</span>
+                <span style="font-size:20px; color:#3182F6; font-weight:900;">→</span>
+                <span class="num" style="font-size:44px; font-weight:900; color:#3182F6;"><span data-count="192">0</span>학점</span>
+              </div>
+              <p style="font-size:14px; color:#4E5968; line-height:1.55;">교과 174학점 + 창체 18학점(288시간)으로 학업 부담을 적정화하고 깊이 있는 학습을 유도합니다.</p>
+            </div>
+
+            <div class="light-card" data-anim="up" style="--d:400ms">
+              <div style="font-size:13px; font-weight:800; color:#8B95A1;">1학점 수업량 기준</div>
+              <div style="display:flex; align-items:baseline; gap:12px; margin:16px 0;">
+                <span class="num" style="font-size:24px; color:#B0B8C1; text-decoration:line-through;">17회</span>
+                <span style="font-size:20px; color:#00C471; font-weight:900;">→</span>
+                <span class="num" style="font-size:44px; font-weight:900; color:#00A862;"><span data-count="16">0</span>회</span>
+              </div>
+              <p style="font-size:14px; color:#4E5968; line-height:1.55;">50분 기준 16회 이수. 연간 단위에서 벗어나 <strong>학기 단위 완결형</strong> 과목 편성이 원칙이 됩니다.</p>
+            </div>
+
+            <div class="light-card" data-anim="up" style="--d:500ms">
+              <div style="font-size:13px; font-weight:800; color:#8B95A1;">창의적 체험활동</div>
+              <div style="display:flex; align-items:baseline; gap:12px; margin:16px 0;">
+                <span class="num" style="font-size:24px; color:#B0B8C1; text-decoration:line-through;">4영역</span>
+                <span style="font-size:20px; color:#6366F1; font-weight:900;">→</span>
+                <span class="num" style="font-size:44px; font-weight:900; color:#4F46E5;"><span data-count="3">0</span>영역</span>
+              </div>
+              <p style="font-size:14px; color:#4E5968; line-height:1.55;">자율·자치, 동아리, 진로 활동으로 재구조화되며 마이스터고는 취업·경력 개발에 특화 운영합니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: VISION & 6 COMPETENCIES -->
+      <section
+        class="slide slide-dark"
+        data-title="총론 비전 · 6대 핵심역량"
+        data-note="2022 개정 총론의 비전은 '포용성과 창의성을 갖춘 주도적인 사람'입니다. 언어·수리·디지털 3대 기초소양 위에 6대 핵심역량을 기릅니다."
+      >
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="slide-inner">
+          <div class="eyebrow eyebrow-dark" data-anim="up" style="--d:50ms">02 · VISION &amp; COMPETENCIES</div>
+          <h2 class="slide-title" data-anim="up" style="--d:130ms">
+            포용성과 창의성을 갖춘 <span class="grad-text">주도적인 기술 인재</span>
+          </h2>
+          <p class="slide-desc" data-anim="up" style="--d:200ms">
+            언어 · 수리 · 디지털 3대 기초소양을 토대로, 마이스터고 3년의 모든 교과와 프로젝트가 6대 핵심역량으로 연결됩니다.
+          </p>
+
+          <div class="grid-3" style="margin-top:30px;">
+            <div class="glass-card" data-anim="scale" style="--d:280ms; border-top:3px solid #3182F6;">
+              <div style="font-size:12px; color:#60A5FA; font-weight:800;">01 · SELF-MANAGEMENT</div>
+              <div style="font-size:20px; font-weight:800; margin:6px 0 8px;">자기관리 역량</div>
+              <div style="font-size:13.5px; color:#CBD5E1;">스스로 진로·학업 로드맵과 경력 개발 계획을 설계</div>
+            </div>
+            <div class="glass-card" data-anim="scale" style="--d:350ms; border-top:3px solid #0EA5E9;">
+              <div style="font-size:12px; color:#38BDF8; font-weight:800;">02 · KNOWLEDGE &amp; INFO</div>
+              <div style="font-size:20px; font-weight:800; margin:6px 0 8px;">지식정보처리 역량</div>
+              <div style="font-size:13.5px; color:#CBD5E1;">AI·데이터·기술 문서를 비판적으로 해석해 실무 문제 해결</div>
+            </div>
+            <div class="glass-card" data-anim="scale" style="--d:420ms; border-top:3px solid #6366F1;">
+              <div style="font-size:12px; color:#A5B4FC; font-weight:800;">03 · CREATIVE THINKING</div>
+              <div style="font-size:20px; font-weight:800; margin:6px 0 8px;">창의적 사고 역량</div>
+              <div style="font-size:13.5px; color:#CBD5E1;">타 전공 융합·캡스톤·특허 출원으로 새로운 기술 가치 창출</div>
+            </div>
+            <div class="glass-card" data-anim="scale" style="--d:490ms; border-top:3px solid #EC4899;">
+              <div style="font-size:12px; color:#F472B6; font-weight:800;">04 · AESTHETIC</div>
+              <div style="font-size:20px; font-weight:800; margin:6px 0 8px;">심미적 감성 역량</div>
+              <div style="font-size:13.5px; color:#CBD5E1;">인간 중심 UX·제품 디자인 감각과 건강한 문화적 소양</div>
+            </div>
+            <div class="glass-card" data-anim="scale" style="--d:560ms; border-top:3px solid #00C471;">
+              <div style="font-size:12px; color:#34D399; font-weight:800;">05 · COMMUNICATION</div>
+              <div style="font-size:20px; font-weight:800; margin:6px 0 8px;">협력적 소통 역량</div>
+              <div style="font-size:13.5px; color:#CBD5E1;">직무 의사소통과 팀 협업으로 현장 문제를 함께 해결</div>
+            </div>
+            <div class="glass-card" data-anim="scale" style="--d:630ms; border-top:3px solid #F59E0B;">
+              <div style="font-size:12px; color:#FBBF24; font-weight:800;">06 · COMMUNITY</div>
+              <div style="font-size:20px; font-weight:800; margin:6px 0 8px;">공동체 역량</div>
+              <div style="font-size:13.5px; color:#CBD5E1;">산업안전보건·노동인권·직업윤리를 실천하는 기술 명장</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 192 CREDITS ARCHITECTURE -->
+      <section
+        class="slide slide-dark"
+        data-title="192학점 구조 · 마이스터고 <표 4>"
+        data-note="마이스터고 192학점의 황금 비율입니다. 보통교과 64, 전문교과 80 이상, 자율이수 30, 창체 18학점으로 구성됩니다."
+      >
+        <div class="orb orb-1"></div>
+        <div class="slide-inner">
+          <div class="eyebrow eyebrow-dark" data-anim="up" style="--d:50ms">03 · 192 CREDIT ARCHITECTURE</div>
+          <h2 class="slide-title" data-anim="up" style="--d:130ms">
+            마이스터고 192학점, <span class="grad-text">4개의 블록</span>으로 끝납니다
+          </h2>
+
+          <div class="credit-bar-wrap" data-anim="up" style="--d:220ms">
+            <div class="credit-seg anim-bar" style="--w:33.3%; --d:300ms; background:#3182F6;">
+              <span class="num" style="font-size:18px;">64</span>
+              <span style="font-size:11px; opacity:0.9;">보통필수</span>
+            </div>
+            <div class="credit-seg anim-bar" style="--w:41.7%; --d:440ms; background:#00C471;">
+              <span class="num" style="font-size:18px;">80+</span>
+              <span style="font-size:11px; opacity:0.9;">전문교과 필수</span>
+            </div>
+            <div class="credit-seg anim-bar" style="--w:15.6%; --d:580ms; background:#6366F1;">
+              <span class="num" style="font-size:18px;">30</span>
+              <span style="font-size:11px; opacity:0.9;">자율</span>
+            </div>
+            <div class="credit-seg anim-bar" style="--w:9.4%; --d:700ms; background:#F59E0B;">
+              <span class="num" style="font-size:16px;">18</span>
+              <span style="font-size:10px; opacity:0.9;">창체</span>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="glass-card" data-anim="up" style="--d:400ms">
+              <div style="color:#60A5FA; font-size:13px; font-weight:800;">보통교과 64</div>
+              <ul style="list-style:none; margin-top:10px; font-size:13px; color:#CBD5E1; line-height:1.8;">
+                <li>• 국·수·영 통합 <strong>24</strong></li>
+                <li>• 한국사 (감축불가) <strong>6</strong></li>
+                <li>• 사회·과학 통합 <strong>12</strong></li>
+                <li>• 체육 <strong>8</strong> · 예술 <strong>6</strong> · 교양 <strong>8</strong></li>
+              </ul>
+            </div>
+            <div class="glass-card" data-anim="up" style="--d:500ms">
+              <div style="color:#34D399; font-size:13px; font-weight:800;">전문교과 80+</div>
+              <ul style="list-style:none; margin-top:10px; font-size:13px; color:#CBD5E1; line-height:1.8;">
+                <li>• 전문 공통 (직업·안전·디지털)</li>
+                <li>• 전공 일반 (기초 이론)</li>
+                <li>• 전공 실무 (NCS 능력단위)</li>
+                <li>• <strong>174학점 초과 이수 허용</strong></li>
+              </ul>
+            </div>
+            <div class="glass-card" data-anim="up" style="--d:600ms">
+              <div style="color:#A5B4FC; font-size:13px; font-weight:800;">자율이수 30</div>
+              <ul style="list-style:none; margin-top:10px; font-size:13px; color:#CBD5E1; line-height:1.8;">
+                <li>• 학과 세부 전공 심화</li>
+                <li>• 타 학과 융합 부전공</li>
+                <li>• 국가기술자격 과정</li>
+                <li>• 직무 수학·의사소통 보강</li>
+              </ul>
+            </div>
+            <div class="glass-card" data-anim="up" style="--d:700ms">
+              <div style="color:#FBBF24; font-size:13px; font-weight:800;">창체 18 (288h)</div>
+              <ul style="list-style:none; margin-top:10px; font-size:13px; color:#CBD5E1; line-height:1.8;">
+                <li>• 자율·자치 활동</li>
+                <li>• 전공·기능·스포츠 동아리</li>
+                <li>• 진로·경력 개발 활동</li>
+                <li>• 졸업 전환기 사회 적응</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: GENERAL HS vs MEISTER HS BAR RACE -->
+      <section
+        class="slide slide-light"
+        data-title="일반고 vs 마이스터고 비교"
+        data-note="일반고는 보통교과 84 + 자율 90 구조인 반면, 마이스터고는 보통교과 필수를 64로 줄이고 전문교과 80 이상을 필수화해 현장 실무에 집중합니다."
+      >
+        <div class="slide-inner">
+          <div class="eyebrow eyebrow-light" data-anim="up" style="--d:50ms">04 · HEAD-TO-HEAD COMPARISON</div>
+          <h2 class="slide-title" data-anim="up" style="--d:130ms">
+            일반고와 마이스터고, <span style="color:#3182F6;">결정적 차이</span>
+          </h2>
+          <p class="slide-desc" data-anim="up" style="--d:200ms">
+            보통교과 20학점의 여유와 통합 묶음 편성 덕분에 마이스터고는 3년간 100학점 이상의 전공 실무 교육이 가능합니다.
+          </p>
+
+          <div class="grid-2" style="margin-top:30px;">
+            <div class="light-card" data-anim="left" style="--d:280ms">
+              <div style="font-weight:800; font-size:16px; margin-bottom:18px;">보통교과 필수 학점</div>
+              <div style="margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:700; color:#6B7684;">
+                  <span>일반고</span><span class="num">84학점 (교과별 분리)</span>
+                </div>
+                <div class="race-track"><div class="race-fill anim-bar" style="--w:84%; --d:380ms; background:#94A3B8;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800; color:#3182F6;">
+                  <span>마이스터고</span><span class="num">64학점 (국수영·사과 통합)</span>
+                </div>
+                <div class="race-track"><div class="race-fill anim-bar" style="--w:64%; --d:480ms; background:#3182F6;"></div></div>
+              </div>
+            </div>
+
+            <div class="light-card" data-anim="right" style="--d:280ms">
+              <div style="font-weight:800; font-size:16px; margin-bottom:18px;">전문교과 필수 학점</div>
+              <div style="margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:700; color:#6B7684;">
+                  <span>일반고</span><span class="num">0학점 (필요 시 선택)</span>
+                </div>
+                <div class="race-track"><div class="race-fill anim-bar" style="--w:8%; --d:380ms; background:#CBD5E1;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800; color:#00A862;">
+                  <span>마이스터고</span><span class="num">80학점 이상 (표준 101학점)</span>
+                </div>
+                <div class="race-track"><div class="race-fill anim-bar" style="--w:92%; --d:480ms; background:#00C471;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="light-card" data-anim="up" style="--d:520ms; margin-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; background:#E8F3FF; border-color:#BFDBFE;">
+            <div>
+              <div style="font-size:13px; font-weight:800; color:#1B64DA;">놓치기 쉬운 마이스터고 핵심 포인트 3가지</div>
+              <div style="font-size:15px; font-weight:700; color:#191F28; margin-top:4px;">
+                ① 과학탐구실험1·2 필수 제외 &nbsp;·&nbsp; ② 한국사1·2(6학점) 감축 불가 &nbsp;·&nbsp; ③ 현장실습 학년 체육 탄력 운영
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 6 STATUTORY PRIVILEGES -->
+      <section
+        class="slide slide-dark"
+        data-title="마이스터고 6대 법정 자율권"
+        data-note="마이스터고 교육과정 담당자가 가장 강력하게 활용할 수 있는 총론의 6가지 법정 특례입니다."
+      >
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="slide-inner">
+          <div class="eyebrow eyebrow-dark" data-anim="up" style="--d:50ms">05 · MEISTER STATUTORY AUTONOMY</div>
+          <h2 class="slide-title" data-anim="up" style="--d:130ms">
+            총론이 보장하는 <span class="grad-text">마이스터고 6대 자율권</span>
+          </h2>
+
+          <div class="grid-3" style="margin-top:28px;">
+            <div class="glass-card" data-anim="up" style="--d:220ms">
+              <div style="font-size:12px; color:#60A5FA; font-weight:800;">01 · 총론 Ⅲ-4-카</div>
+              <div style="font-size:18px; font-weight:800; margin:8px 0;">산업수요 직접 연계 자율권</div>
+              <p style="font-size:13.5px; color:#CBD5E1; line-height:1.55;">첨단 산업 변화를 즉각 반영하는 마이스터고 맞춤형 편성·운영 자율권 부여</p>
+            </div>
+            <div class="glass-card" data-anim="up" style="--d:300ms">
+              <div style="font-size:12px; color:#34D399; font-weight:800;">02 · 총론 Ⅲ-2-바</div>
+              <div style="font-size:18px; font-weight:800; margin:8px 0;">전문교과 초과 이수 허용</div>
+              <p style="font-size:13.5px; color:#CBD5E1; line-height:1.55;">전문교과 과목에 한해 교과(군) 174학점을 넘어 심화 이수 편성 가능</p>
+            </div>
+            <div class="glass-card" data-anim="up" style="--d:380ms">
+              <div style="font-size:12px; color:#A5B4FC; font-weight:800;">03 · 총론 Ⅲ-4-다/라</div>
+              <div style="font-size:18px; font-weight:800; margin:8px 0;">보통↔전문 교체·간주</div>
+              <p style="font-size:13.5px; color:#CBD5E1; line-height:1.55;">유사 과목 상호 교체 편성 및 전문기초 과목의 보통교과 선택 이수 간주</p>
+            </div>
+            <div class="glass-card" data-anim="up" style="--d:460ms">
+              <div style="font-size:12px; color:#FBBF24; font-weight:800;">04 · 총론 Ⅲ-4-마/차</div>
+              <div style="font-size:18px; font-weight:800; margin:8px 0;">NCS 재구성 &amp; 신설 과목</div>
+              <p style="font-size:13.5px; color:#CBD5E1; line-height:1.55;">최신 산업 주제 추가, NCS 능력단위 부분 선택, 고시 외 전공실무 신설</p>
+            </div>
+            <div class="glass-card" data-anim="up" style="--d:540ms">
+              <div style="font-size:12px; color:#F472B6; font-weight:800;">05 · 총론 Ⅲ-4-나</div>
+              <div style="font-size:18px; font-weight:800; margin:8px 0;">세부전공 · 부전공 · 자격</div>
+              <p style="font-size:13.5px; color:#CBD5E1; line-height:1.55;">2개 이상 전문교과군 교차 편성으로 융합 부전공·국가자격 과정 개설</p>
+            </div>
+            <div class="glass-card" data-anim="up" style="--d:620ms">
+              <div style="font-size:12px; color:#38BDF8; font-weight:800;">06 · 총론 Ⅲ-4-바/사</div>
+              <div style="font-size:18px; font-weight:800; margin:8px 0;">산학 공동 현장실습</div>
+              <p style="font-size:13.5px; color:#CBD5E1; line-height:1.55;">학생 선택 기반 현장실습 공동 개발·평가 및 사전 산업안전보건 교육 의무화</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: INTERACTIVE 3 DEPARTMENT TRACKS -->
+      <section
+        class="slide slide-light"
+        data-title="3대 대표 학과 트랙 (인터랙티브)"
+        data-note="발표 중에 직접 학과 탭을 클릭해 AI·소프트웨어과, 반도체·전자과, 스마트기계·로봇과의 3개년 로드맵을 전환해서 보여줄 수 있습니다."
+      >
+        <div class="slide-inner">
+          <div class="eyebrow eyebrow-light" data-anim="up" style="--d:50ms">06 · INTERACTIVE DEPARTMENT TRACKS</div>
+          <h2 class="slide-title" data-anim="up" style="--d:120ms">
+            대표 학과별 <span style="color:#3182F6;">3개년 192학점</span> 표준 설계 모델
+          </h2>
+
+          <div class="track-tabs" data-anim="up" style="--d:200ms" id="trackTabs">
+            <button type="button" class="track-tab active" data-track="aisw">💻 AI · 소프트웨어과</button>
+            <button type="button" class="track-tab" data-track="semi">⚡ 반도체 · 전자과</button>
+            <button type="button" class="track-tab" data-track="robot">🤖 스마트기계 · 로봇과</button>
+          </div>
+
+          <div id="trackContent" data-anim="up" style="--d:280ms">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CREDIT ATTAINMENT & MINIMUM ACHIEVEMENT -->
+      <section
+        class="slide slide-dark"
+        data-title="학점 이수 기준 & 보장지도"
+        data-note="고교학점제에서 학점을 취득하려면 출석률 2/3 이상과 학업성취율 40% 이상이 필요합니다. 미도달 학생은 최소 성취수준 보장지도로 책임교육을 제공합니다."
+      >
+        <div class="orb orb-2"></div>
+        <div class="slide-inner">
+          <div class="eyebrow eyebrow-dark" data-anim="up" style="--d:50ms">07 · CREDIT ATTAINMENT &amp; RESPONSIBILITY</div>
+          <h2 class="slide-title" data-anim="up" style="--d:120ms">
+            단 한 명의 학생도 놓치지 않는 <span class="grad-text">책임 학점제</span>
+          </h2>
+
+          <div class="grid-2" style="margin-top:30px; align-items:stretch;">
+            <div class="glass-card" data-anim="left" style="--d:240ms; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+              <div class="pulse-ring" style="width:210px; height:210px; border-radius:50%; background:conic-gradient(#3182F6 0deg 240deg, #00C471 240deg 360deg); display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+                <div style="width:166px; height:166px; border-radius:50%; background:#0F172A; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                  <div style="font-size:12px; color:#93C5FD; font-weight:700;">이수 인정 기준</div>
+                  <div class="num" style="font-size:26px; font-weight:900; margin-top:2px;">출석 2/3</div>
+                  <div class="num" style="font-size:22px; font-weight:900; color:#34D399;">성취 40%+</div>
+                </div>
+              </div>
+              <div style="font-size:14.5px; color:#CBD5E1; max-width:340px;">
+                두 조건을 모두 충족하면 학점 취득(Pass)이 인정되며, 3년간 192학점을 채워 졸업합니다.
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="glass-card" data-anim="right" style="--d:300ms">
+                <div style="font-size:13px; font-weight:800; color:#60A5FA;">STEP 1 · 예방 지도 (학기 중)</div>
+                <div style="font-size:18px; font-weight:800; margin:4px 0;">최소 성취수준 미도달 조기 진단</div>
+                <p style="font-size:13.5px; color:#CBD5E1;">기초학력 진단·형성평가로 어려움이 예상되는 학생을 조기에 파악해 맞춤형 학습 코칭 제공</p>
+              </div>
+              <div class="glass-card" data-anim="right" style="--d:400ms">
+                <div style="font-size:13px; font-weight:800; color:#34D399;">STEP 2 · 보충 지도 (학기 말/방학)</div>
+                <div style="font-size:18px; font-weight:800; margin:4px 0;">과목별 보충 프로그램으로 학점 보장</div>
+                <p style="font-size:13.5px; color:#CBD5E1;">40% 미만 발생 시 낙인이 아닌 보충 지도·실습 코칭을 통해 최소 성취수준 도달 지원</p>
+              </div>
+              <div class="glass-card" data-anim="right" style="--d:500ms">
+                <div style="font-size:13px; font-weight:800; color:#FBBF24;">STEP 3 · 선택권 확장</div>
+                <div style="font-size:18px; font-weight:800; margin:4px 0;">타교 공동교육과정 · 학교 밖 교육</div>
+                <p style="font-size:13.5px; color:#CBD5E1;">학교 미개설 과목은 타교·온라인·지역 산업체 기관의 학교 밖 교육으로 학점 인정 가능</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: 3-PARTY ECOSYSTEM (SVG FLOW) -->
+      <section
+        class="slide slide-light"
+        data-title="교사 · 학생 · 산업체 협력 생태계"
+        data-note="마이스터고 교육과정은 교사, 학생·학부모, 산업체 3주체가 함께 설계하고 운영하는 살아있는 생태계입니다."
+      >
+        <div class="slide-inner">
+          <div class="eyebrow eyebrow-light" data-anim="up" style="--d:50ms">08 · THREE-PARTY ECOSYSTEM</div>
+          <h2 class="slide-title" data-anim="up" style="--d:120ms">
+            교사 · 학생 · 산업체가 <span style="color:#3182F6;">함께 그리는</span> 교육과정
+          </h2>
+
+          <div style="position:relative; margin-top:28px;">
+            <svg viewBox="0 0 1000 70" style="width:100%; height:54px; display:block;" aria-hidden="true">
+              <path class="flow-line" d="M 160 35 L 500 35 L 840 35" fill="none" stroke="#3182F6" stroke-width="4" stroke-linecap="round" />
+              <circle cx="160" cy="35" r="9" fill="#3182F6" />
+              <circle cx="500" cy="35" r="9" fill="#00C471" />
+              <circle cx="840" cy="35" r="9" fill="#6366F1" />
+            </svg>
+
+            <div class="grid-3">
+              <div class="light-card" data-anim="up" style="--d:240ms; border-top:4px solid #3182F6;">
+                <div style="font-size:13px; font-weight:800; color:#3182F6;">👩‍🏫 교사 · 교육과정 담당자</div>
+                <div style="font-size:20px; font-weight:900; margin:8px 0 12px;">설계 · 평가 · 보장지도</div>
+                <ul style="list-style:none; font-size:14px; color:#4E5968; line-height:1.85;">
+                  <li>✓ 보통64 · 전문80+ · 자율30 검증</li>
+                  <li>✓ NCS 능력단위 기반 과정중심 평가</li>
+                  <li>✓ 최소 성취수준 예방·보충 지도</li>
+                </ul>
+              </div>
+              <div class="light-card" data-anim="up" style="--d:360ms; border-top:4px solid #00C471;">
+                <div style="font-size:13px; font-weight:800; color:#00A862;">🎓 학생 · 학부모</div>
+                <div style="font-size:20px; font-weight:900; margin:8px 0 12px;">진로 탐색 · 주도적 선택</div>
+                <ul style="list-style:none; font-size:14px; color:#4E5968; line-height:1.85;">
+                  <li>✓ 1학년 기초 → 2~3학년 세부·부전공</li>
+                  <li>✓ 출석 2/3 &amp; 성취 40% 자기관리</li>
+                  <li>✓ 현장실습 선택 및 취업 포트폴리오</li>
+                </ul>
+              </div>
+              <div class="light-card" data-anim="up" style="--d:480ms; border-top:4px solid #6366F1;">
+                <div style="font-size:13px; font-weight:800; color:#4F46E5;">🏭 협약 산업체 · 전문가</div>
+                <div style="font-size:20px; font-weight:900; margin:8px 0 12px;">직무 자문 · 공동 평가</div>
+                <ul style="list-style:none; font-size:14px; color:#4E5968; line-height:1.85;">
+                  <li>✓ 교육과정 위원회 외부 전문가 참여</li>
+                  <li>✓ 산학맞춤형 고시 외 신설 과목 제안</li>
+                  <li>✓ 현장실습 프로그램 공동 개발·평가</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: ACTION CTA -->
+      <section
+        class="slide slide-dark"
+        data-title="지금 바로 설계 시작하기"
+        data-note="발표를 마치겠습니다! 아래 버튼으로 인터랙티브 3개년 설계 스튜디오로 이동해 직접 우리 학교 편제표를 만들어보고, PDF 안내서도 내려받아 활용해 보세요."
+      >
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="slide-inner" style="text-align:center;">
+          <div class="eyebrow eyebrow-dark" data-anim="up" style="--d:60ms">09 · READY TO DESIGN</div>
+          <h2 class="hero-title" data-anim="up" style="--d:160ms">
+            이제, <span class="grad-text">우리 학교만의 192학점</span>을<br />
+            직접 설계해 볼 차례입니다
+          </h2>
+          <p class="slide-desc" data-anim="up" style="--d:260ms; margin:0 auto 38px;">
+            마이스터 교육과정 랩에서 학과 프리셋을 불러와 과목을 조합하고,<br />
+            법정 기준 자동 검증과 A4 PDF 안내서 다운로드까지 한 번에 끝내세요.
+          </p>
+
+          <div data-anim="scale" style="--d:360ms; display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+            <a
+              href="./#designer"
+              style="padding:18px 34px; border-radius:18px; background:#3182F6; color:#FFFFFF; font-size:17px; font-weight:800; text-decoration:none; box-shadow:0 10px 30px rgba(49,130,246,0.4);"
+            >
+              3개년 설계 스튜디오 바로가기 →
+            </a>
+            <a
+              href="./downloads/meister-curriculum-guide-2022.pdf"
+              download="마이스터고_맞춤형_교육과정_안내서_2022.pdf"
+              style="padding:18px 30px; border-radius:18px; background:rgba(255,255,255,0.12); color:#FFFFFF; border:1px solid rgba(255,255,255,0.2); font-size:17px; font-weight:700; text-decoration:none;"
+            >
+              PDF 안내서 다운로드
+            </a>
+          </div>
+
+          <div data-anim="up" style="--d:480ms; margin-top:46px; font-size:13px; color:#94A3B8;">
+            단축키 안내: ← / → 슬라이드 이동 · F 전체화면 · G 슬라이드 목차 · N 발표자 노트 · A 자동재생
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Presenter Script Notes Drawer -->
+    <aside class="notes-drawer" id="notesDrawer">
+      <div style="font-size:11.5px; font-weight:800; color:#60A5FA; margin-bottom:4px;">발표자 노트 (N)</div>
+      <div id="notesText"></div>
+    </aside>
+
+    <!-- Floating Presenter Control Dock -->
+    <nav class="dock" aria-label="발표 컨트롤">
+      <button type="button" id="prevBtn" title="이전 슬라이드 (←)">← 이전</button>
+      <span class="dock-counter num" id="counter">01 / 10</span>
+      <button type="button" id="nextBtn" class="dock-primary" title="다음 슬라이드 (→ / Space)">다음 →</button>
+      <span class="dock-sep"></span>
+      <button type="button" id="gridBtn" title="슬라이드 목차 (G)">목차</button>
+      <button type="button" id="notesBtn" title="발표자 노트 (N)">노트</button>
+      <button type="button" id="autoBtn" title="자동 재생 (A)">자동</button>
+      <button type="button" id="fsBtn" title="전체 화면 (F)">전체화면</button>
+      <span class="dock-sep"></span>
+      <a href="./" title="웹사이트로 돌아가기">홈으로</a>
+    </nav>
+
+    <!-- Overview Grid Overlay -->
+    <div class="overview-modal" id="overviewModal">
+      <div style="display:flex; justify-content:space-between; align-items:center; color:#FFFFFF;">
+        <div>
+          <div style="font-size:12px; color:#60A5FA; font-weight:800;">SLIDE OVERVIEW</div>
+          <h3 style="font-size:24px; font-weight:900;">전체 슬라이드 한눈에 보기</h3>
+        </div>
+        <button
+          type="button"
+          id="closeGridBtn"
+          style="padding:10px 18px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#FFFFFF; font-weight:700; cursor:pointer;"
+        >
+          닫기 (Esc)
+        </button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <script>
+      (function () {
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const progressFill = document.getElementById('progressFill');
+        const counter = document.getElementById('counter');
+        const notesDrawer = document.getElementById('notesDrawer');
+        const notesText = document.getElementById('notesText');
+        const overviewModal = document.getElementById('overviewModal');
+        const overviewGrid = document.getElementById('overviewGrid');
+        const autoBtn = document.getElementById('autoBtn');
+
+        let current = 0;
+        let autoTimer = null;
+
+        const TRACKS = {
+          aisw: {
+            badge: '정보·통신 교과군 · 총 192학점 (보통 73 + 전문 101 + 창체 18)',
+            role: '인력 양성 유형: AI 응용 SW 개발자 · 클라우드 백엔드 · 데이터 분석가',
+            years: [
+              { y: '1학년 · 기초 다지기 (64학점)', desc: '공통국어·수학·영어·한국사·통합사회/과학 + 프로그래밍(6) · 컴퓨터 구조(3) · 성공적인 직업 생활(3)' },
+              { y: '2학년 · 핵심 실무 (64학점)', desc: '인공지능 수학(3) + 자료 구조(4) · 알고리즘 설계(4) · 인공지능 일반(6) · 응용프로그래밍 개발(7) · DB프로그래밍(6)' },
+              { y: '3학년 · 산학 심화 (64학점)', desc: '인공지능 모델링(8) · 빅데이터 분석(8) · 정보보호관리(7) · 시스템프로그래밍(8) · 산학맞춤형 AI 프로젝트 실무(10)' },
+            ],
+          },
+          semi: {
+            badge: '전기·전자 교과군 · 총 192학점 (보통 73 + 전문 101 + 창체 18)',
+            role: '인력 양성 유형: 반도체 공정·장비 엔지니어 · 전자회로 개발자',
+            years: [
+              { y: '1학년 · 기초 다지기 (64학점)', desc: '공통과목 + 전기 회로(6) · 전자 회로(6) 중심의 기초 전기·전자 원리 확립' },
+              { y: '2학년 · 핵심 실무 (64학점)', desc: '직무 수학(3) + 디지털 논리 회로(4) · 반도체 재료(4) · 반도체 제조(8) · 반도체 개발(8)' },
+              { y: '3학년 · 산학 심화 (64학점)', desc: '반도체 장비(9) · 디스플레이 생산(7) · 자동제어시스템 운영(7) · 산학맞춤형 반도체 공정 실무(10)' },
+            ],
+          },
+          robot: {
+            badge: '기계 × 융복합·지식재산 · 총 192학점 (보통 73 + 전문 101 + 창체 18)',
+            role: '인력 양성 유형: 스마트팩토리 설비 엔지니어 · 협동로봇 제어 개발자',
+            years: [
+              { y: '1학년 · 기초 다지기 (64학점)', desc: '공통과목 + 기계 제도(6) · 기계 기초 공작(6)으로 정밀 기계 설계·가공 기초 완성' },
+              { y: '2학년 · 핵심 실무 (64학점)', desc: '스마트 공장 일반(4) · 스마트 공장 설계와 구축(6) · 로봇 기구 개발(8) · 로봇 SW 개발(7) · 3D프린터 제작(6)' },
+              { y: '3학년 · 산학 심화 (64학점)', desc: '발명·특허 기초(4) · 스마트 설비 실무(10) · 로봇 지능 개발(9) · 로봇 유지 보수(11) · 산학맞춤형 스마트팩토리(12)' },
+            ],
+          },
+        };
+
+        function renderTrack(key) {
+          const t = TRACKS[key];
+          document.getElementById('trackContent').innerHTML = `
+            <div style="margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+              <span style="font-weight:800; color:#191F28; font-size:15px;">${t.role}</span>
+              <span style="padding:6px 14px; border-radius:999px; background:#E8F3FF; color:#1B64DA; font-size:12.5px; font-weight:800;">${t.badge}</span>
+            </div>
+            <div class="grid-3">
+              ${t.years
+                .map(
+                  (item, idx) => `
+                <div class="light-card" style="border-top:4px solid ${idx === 0 ? '#3182F6' : idx === 1 ? '#00C471' : '#6366F1'};">
+                  <div style="font-size:15px; font-weight:900; color:#191F28; margin-bottom:10px;">${item.y}</div>
+                  <p style="font-size:14px; color:#4E5968; line-height:1.65;">${item.desc}</p>
+                </div>`
+                )
+                .join('')}
+            </div>`;
+        }
+
+        renderTrack('aisw');
+        document.getElementById('trackTabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('.track-tab');
+          if (!btn) return;
+          document.querySelectorAll('.track-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTrack(btn.dataset.track);
+        });
+
+        function animateCounters(slide) {
+          slide.querySelectorAll('[data-count]').forEach((el) => {
+            const target = Number(el.dataset.count);
+            const start = performance.now();
+            const duration = 900;
+            function step(now) {
+              const p = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = Math.round(target * eased);
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          });
+        }
+
+        function buildOverview() {
+          overviewGrid.innerHTML = slides
+            .map(
+              (s, i) => `
+            <button type="button" class="overview-item ${i === current ? 'current' : ''}" data-idx="${i}">
+              <div style="font-size:12px; color:#93C5FD; font-weight:800; margin-bottom:6px;">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+              <div style="font-size:15px; font-weight:800; line-height:1.4;">${s.dataset.title}</div>
+            </button>`
+            )
+            .join('');
+        }
+
+        function goTo(index) {
+          const nextIdx = (index + slides.length) % slides.length;
+          slides.forEach((s, i) => {
+            s.classList.remove('active', 'prev-exit');
+            if (i === current && i !== nextIdx) s.classList.add('prev-exit');
+          });
+          current = nextIdx;
+          const activeSlide = slides[current];
+          activeSlide.classList.add('active');
+          animateCounters(activeSlide);
+
+          counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+          progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+          notesText.textContent = activeSlide.dataset.note || '';
+          buildOverview();
+        }
+
+        function toggleAuto() {
+          if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+            autoBtn.textContent = '자동';
+            autoBtn.style.background = '';
+          } else {
+            autoTimer = setInterval(() => goTo(current + 1), 5500);
+            autoBtn.textContent = '정지';
+            autoBtn.style.background = 'rgba(0,196,113,0.35)';
+          }
+        }
+
+        document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+        document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+        document.getElementById('gridBtn').addEventListener('click', () => overviewModal.classList.toggle('open'));
+        document.getElementById('closeGridBtn').addEventListener('click', () => overviewModal.classList.remove('open'));
+        document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+        autoBtn.addEventListener('click', toggleAuto);
+        document.getElementById('fsBtn').addEventListener('click', () => {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        });
+
+        overviewGrid.addEventListener('click', (e) => {
+          const btn = e.target.closest('.overview-item');
+          if (!btn) return;
+          overviewModal.classList.remove('open');
+          goTo(Number(btn.dataset.idx));
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+            if (document.activeElement?.tagName === 'BUTTON') return;
+            e.preventDefault();
+            goTo(current + 1);
+          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault();
+            goTo(current - 1);
+          } else if (e.key === 'Home') {
+            goTo(0);
+          } else if (e.key === 'End') {
+            goTo(slides.length - 1);
+          } else if (e.key.toLowerCase() === 'g') {
+            overviewModal.classList.toggle('open');
+          } else if (e.key.toLowerCase() === 'n') {
+            notesDrawer.classList.toggle('open');
+          } else if (e.key.toLowerCase() === 'a') {
+            toggleAuto();
+          } else if (e.key.toLowerCase() === 'f') {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+            else document.exitFullscreen?.();
+          } else if (e.key === 'Escape') {
+            overviewModal.classList.remove('open');
+          }
+        });
+
+        // Touch swipe support
+        let touchX = 0;
+        window.addEventListener('touchstart', (e) => (touchX = e.touches[0].clientX), { passive: true });
+        window.addEventListener(
+          'touchend',
+          (e) => {
+            const dx = e.changedTouches[0].clientX - touchX;
+            if (Math.abs(dx) > 48) goTo(dx < 0 ? current + 1 : current - 1);
+          },
+          { passive: true }
+        );
+
+        // Initial counter animation
+        goTo(0);
+      })();
+    </script>
+  </body>
+</html>

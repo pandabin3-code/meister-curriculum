@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>2022 개정 마이스터고 맞춤형 교육과정 총론 분석·설계 안내서</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+        color: #191F28;
+        background: #FFFFFF;
+        word-break: keep-all;
+        line-height: 1.5;
+      }
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 16mm 16mm 14mm 16mm;
+        page-break-after: always;
+        position: relative;
+        overflow: hidden;
+        background: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+      .cover {
+        background: linear-gradient(155deg, #F8FBFF 0%, #FFFFFF 50%, #F2F4F6 100%);
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 700;
+        background: #E8F3FF;
+        color: #1B64DA;
+      }
+      .pill-green { background: #E6F9F0; color: #00874E; }
+      .pill-purple { background: #EEF2FF; color: #4F46E5; }
+      .pill-amber { background: #FEF3C7; color: #B45309; }
+      .pill-dark { background: #191F28; color: #FFFFFF; }
+
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        border-bottom: 1.5px solid #E5E8EB;
+      }
+      .page-header .sec-tag {
+        font-size: 11px;
+        font-weight: 800;
+        color: #3182F6;
+      }
+      .page-header .doc-title {
+        font-size: 10px;
+        font-weight: 600;
+        color: #8B95A1;
+      }
+      .page-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 8px;
+        border-top: 1px solid #E5E8EB;
+        font-size: 9.5px;
+        color: #8B95A1;
+      }
+      h1 {
+        font-size: 31px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1.24;
+        color: #191F28;
+      }
+      h2 {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: #191F28;
+        margin-bottom: 6px;
+      }
+      h3 {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #191F28;
+        margin-bottom: 6px;
+      }
+      .sub {
+        font-size: 12px;
+        color: #4E5968;
+        line-height: 1.55;
+      }
+      .card {
+        background: #F9FAFB;
+        border: 1px solid #E5E8EB;
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+      .card-white {
+        background: #FFFFFF;
+        border: 1px solid #E5E8EB;
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+      .card-blue {
+        background: #E8F3FF;
+        border: 1px solid #BFDBFE;
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+      .card-dark {
+        background: #191F28;
+        color: #FFFFFF;
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+      .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10.5px;
+      }
+      th {
+        background: #F2F4F6;
+        color: #333D4B;
+        font-weight: 800;
+        text-align: left;
+        padding: 7px 9px;
+        border-bottom: 1.5px solid #D1D6DB;
+      }
+      td {
+        padding: 6.5px 9px;
+        border-bottom: 1px solid #E5E8EB;
+        color: #333D4B;
+        vertical-align: top;
+      }
+      tr.total-row td {
+        background: #E8F3FF;
+        font-weight: 800;
+        color: #1B64DA;
+        border-top: 1.5px solid #3182F6;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+        font-weight: 800;
+      }
+      .bar-stack {
+        display: flex;
+        height: 30px;
+        border-radius: 10px;
+        overflow: hidden;
+        gap: 3px;
+        margin: 10px 0 6px;
+      }
+      .bar-seg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        font-size: 10px;
+        font-weight: 800;
+        border-radius: 6px;
+      }
+      .check-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .check-list li {
+        font-size: 10.5px;
+        color: #333D4B;
+        display: flex;
+        gap: 6px;
+        align-items: flex-start;
+      }
+      .chk-box {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border: 1.5px solid #3182F6;
+        border-radius: 3px;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE 1: COVER -->
+    <section class="page cover">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+          <span class="pill">교육부 고시 제2022-33호 · 산업수요 맞춤형 고등학교 기준</span>
+          <span style="font-size:11px; font-weight:700; color:#6B7684;">마이스터 교육과정 랩 · 표준 안내서 v2022</span>
+        </div>
+
+        <div style="margin-top:16px; margin-bottom:26px;">
+          <div style="font-size:14px; font-weight:800; color:#3182F6; margin-bottom:10px;">
+            교사 · 학생 · 학부모 · 협약 산업체 통합 실무 핸드북
+          </div>
+          <h1>
+            2022 개정 교육과정 총론<br />
+            <span style="color:#3182F6;">마이스터고 맞춤형</span><br />
+            분석 · 설계 안내서
+          </h1>
+          <p class="sub" style="margin-top:14px; font-size:13.5px; max-width:92%;">
+            교육과정 총론을 처음 접하는 분도 192학점 체제, 마이스터고 6대 법정 자율권, 학점 이수 인정 기준,
+            그리고 3개년 편제표 설계까지 한 번에 이해하고 현장에 바로 적용할 수 있도록 구성한 안내서입니다.
+          </p>
+        </div>
+
+        <!-- 4 Hero KPIs -->
+        <div class="grid-4" style="margin-bottom:20px;">
+          <div class="card-white">
+            <div style="font-size:10px; font-weight:700; color:#6B7684;">졸업 최소 이수</div>
+            <div class="num" style="font-size:24px; color:#191F28; margin:3px 0;">192<span style="font-size:12px;">학점</span></div>
+            <div style="font-size:9.5px; color:#6B7684;">1학점 = 50분×16회</div>
+          </div>
+          <div class="card-white">
+            <div style="font-size:10px; font-weight:700; color:#3182F6;">보통교과 필수</div>
+            <div class="num" style="font-size:24px; color:#3182F6; margin:3px 0;">64<span style="font-size:12px;">학점</span></div>
+            <div style="font-size:9.5px; color:#6B7684;">국수영24 · 사과12 통합</div>
+          </div>
+          <div class="card-white">
+            <div style="font-size:10px; font-weight:700; color:#00A862;">전문교과 필수</div>
+            <div class="num" style="font-size:24px; color:#00A862; margin:3px 0;">80<span style="font-size:12px;">학점+</span></div>
+            <div style="font-size:9.5px; color:#6B7684;">NCS 능력단위·초과허용</div>
+          </div>
+          <div class="card-white">
+            <div style="font-size:10px; font-weight:700; color:#6366F1;">자율 · 창체</div>
+            <div class="num" style="font-size:24px; color:#6366F1; margin:3px 0;">30+18</div>
+            <div style="font-size:9.5px; color:#6B7684;">세부전공 + 288시간</div>
+          </div>
+        </div>
+
+        <!-- Stacked Bar Preview -->
+        <div class="card-white" style="margin-bottom:22px;">
+          <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:#333D4B;">
+            <span>마이스터고 192학점 편제 구조 한눈에 보기</span>
+            <span style="color:#3182F6;">교과(군) 174학점 + 창의적 체험활동 18학점</span>
+          </div>
+          <div class="bar-stack">
+            <div class="bar-seg" style="width:33.3%; background:#3182F6;">보통필수 64 (33.3%)</div>
+            <div class="bar-seg" style="width:41.7%; background:#00C471;">전문필수 80+ (41.7%)</div>
+            <div class="bar-seg" style="width:15.6%; background:#6366F1;">자율 30</div>
+            <div class="bar-seg" style="width:9.4%; background:#F59E0B;">창체 18</div>
+          </div>
+        </div>
+
+        <!-- TOC -->
+        <div class="card-dark">
+          <div style="font-size:11px; font-weight:800; color:#93C5FD; margin-bottom:10px;">CONTENTS · 안내서 목차</div>
+          <div class="grid-2" style="gap:10px 18px; font-size:11.5px;">
+            <div><strong style="color:#60A5FA;">01.</strong> 2022 개정 총론 3분 비교 (2015 vs 2022 · 일반고 vs 마이스터고) <span style="color:#8B95A1;">p.2</span></div>
+            <div><strong style="color:#60A5FA;">04.</strong> 3대 대표 학과 6학기 192학점 표준 편제 모델 <span style="color:#8B95A1;">p.5</span></div>
+            <div><strong style="color:#60A5FA;">02.</strong> 192학점 세부 배당 기준 &amp; 전문교과 17개 교과(군) <span style="color:#8B95A1;">p.3</span></div>
+            <div><strong style="color:#60A5FA;">05.</strong> 교사 · 학생 · 산업체 역할별 실행 체크리스트 &amp; FAQ <span style="color:#8B95A1;">p.6</span></div>
+            <div><strong style="color:#60A5FA;">03.</strong> 마이스터고 6대 법정 자율권 &amp; 학점 이수·보장지도 기준 <span style="color:#8B95A1;">p.4</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>근거 자료: 교육부 고시 제2022-33호 『초·중등학교 교육과정 총론』 및 『2022 개정 교육과정 총론 시안 개발 연구』</span>
+        <span class="num">Page 1 / 6</span>
+      </div>
+    </section>
+
+    <!-- PAGE 2: COMPARISON & VISION -->
+    <section class="page">
+      <div>
+        <div class="page-header">
+          <span class="sec-tag">CHAPTER 01 · 3분 핵심 비교와 2022 총론 비전</span>
+          <span class="doc-title">마이스터고 맞춤형 교육과정 안내서</span>
+        </div>
+
+        <h2>무엇이 달라졌고, 마이스터고는 어떻게 다른가?</h2>
+        <p class="sub" style="margin-bottom:14px;">
+          2022 개정 교육과정은 고교학점제 전면 도입에 맞춰 ‘단위’를 ‘학점’으로 전환하고, 마이스터고(산업수요 맞춤형 고등학교)에는 전공 실무 집중을 위한 차별화된 학점 배당 기준을 적용합니다.
+        </p>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="card-white">
+            <div class="pill" style="margin-bottom:8px;">체제 변화 · 2015 vs 2022</div>
+            <table>
+              <thead>
+                <tr><th>구분</th><th>2015 개정 (단위제)</th><th>2022 개정 (학점제)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>총 이수량</strong></td><td>204단위 (180+24)</td><td><strong style="color:#3182F6;">192학점 (174+18)</strong></td></tr>
+                <tr><td><strong>1단위/학점</strong></td><td>50분 × 17회</td><td><strong style="color:#3182F6;">50분 × 16회</strong></td></tr>
+                <tr><td><strong>편성 방식</strong></td><td>연간 단위 중심</td><td><strong>학기 단위 완결형</strong></td></tr>
+                <tr><td><strong>직업계 보통</strong></td><td>66단위</td><td><strong>64학점 (통합 관리)</strong></td></tr>
+                <tr><td><strong>창체 영역</strong></td><td>4영역 (24단위)</td><td><strong>3영역 (18학점·288h)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-white">
+            <div class="pill pill-green" style="margin-bottom:8px;">고교 유형 · 일반고 vs 마이스터고</div>
+            <table>
+              <thead>
+                <tr><th>영역</th><th>일반고 (&lt;표 3&gt;)</th><th>마이스터고 (&lt;표 4&gt;)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>보통 필수</strong></td><td>84학점</td><td><strong style="color:#00A862;">64학점 (-20)</strong></td></tr>
+                <tr><td><strong>전문 필수</strong></td><td>선택 개설</td><td><strong style="color:#00A862;">80학점 이상</strong></td></tr>
+                <tr><td><strong>자율 이수</strong></td><td>90학점</td><td><strong>30학점</strong></td></tr>
+                <tr><td><strong>초과 이수</strong></td><td>적정화 권고</td><td><strong style="color:#00A862;">전문교과 초과 허용</strong></td></tr>
+                <tr><td><strong>과탐실험</strong></td><td>공통 필수 포함</td><td><strong style="color:#00A862;">필수 제외</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-blue" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-size:12px; font-weight:800; color:#1B64DA;">2022 개정 교육과정 비전 &amp; 4대 인간상 (총론 Ⅰ장)</span>
+            <span style="font-size:10.5px; font-weight:700; color:#1B64DA;">3대 기초소양: 언어 · 수리 · 디지털</span>
+          </div>
+          <div style="font-size:15px; font-weight:900; color:#191F28; margin-bottom:4px;">
+            “포용성과 창의성을 갖춘 주도적인 사람”
+          </div>
+          <div style="font-size:11px; color:#333D4B;">
+            자기주도적인 사람 · 창의적인 사람 · 교양 있는 사람 · 더불어 사는 사람 — 깊이 있는 학습(핵심 아이디어 중심)과 학생 맞춤형 진로 설계를 지향합니다.
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:8px;">6대 핵심역량과 마이스터고 현장 적용</h3>
+        <div class="grid-3">
+          <div class="card">
+            <div style="font-size:11.5px; font-weight:800; color:#3182F6; margin-bottom:3px;">01. 자기관리 역량</div>
+            <div style="font-size:10px; color:#4E5968;">진로·학업 설계 포트폴리오로 3개년 전공 트랙과 경력 개발 로드맵을 스스로 수립</div>
+          </div>
+          <div class="card">
+            <div style="font-size:11.5px; font-weight:800; color:#0284C7; margin-bottom:3px;">02. 지식정보처리 역량</div>
+            <div style="font-size:10px; color:#4E5968;">디지털·AI 기초소양을 기반으로 공정 데이터 분석, 기술 도면 해석, 문제 해결</div>
+          </div>
+          <div class="card">
+            <div style="font-size:11.5px; font-weight:800; color:#4F46E5; margin-bottom:3px;">03. 창의적 사고 역량</div>
+            <div style="font-size:10px; color:#4E5968;">2개 이상 전문교과(군) 융합, 캡스톤 프로젝트, 발명·특허 출원으로 가치 창출</div>
+          </div>
+          <div class="card">
+            <div style="font-size:11.5px; font-weight:800; color:#DB2777; margin-bottom:3px;">04. 심미적 감성 역량</div>
+            <div style="font-size:10px; color:#4E5968;">예술(6학점)과 UX/제품 디자인을 연계해 인간 중심의 기술·제품 완성도 제고</div>
+          </div>
+          <div class="card">
+            <div style="font-size:11.5px; font-weight:800; color:#00A862; margin-bottom:3px;">05. 협력적 소통 역량</div>
+            <div style="font-size:10px; color:#4E5968;">직무 의사소통, 팀 프로젝트 협업, 산학 멘토링과 기술 발표로 현장 소통력 강화</div>
+          </div>
+          <div class="card">
+            <div style="font-size:11.5px; font-weight:800; color:#D97706; margin-bottom:3px;">06. 공동체 역량</div>
+            <div style="font-size:10px; color:#4E5968;">노동 인권과 산업 안전 보건, 직업윤리, ESG·생태전환 실천으로 책임 있는 기술인 양성</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>CHAPTER 01 · 2022 개정 총론 핵심 비교 &amp; 비전</span>
+        <span class="num">Page 2 / 6</span>
+      </div>
+    </section>
+
+    <!-- PAGE 3: 192 CREDITS & 17 SPECIALIZED GROUPS -->
+    <section class="page">
+      <div>
+        <div class="page-header">
+          <span class="sec-tag">CHAPTER 02 · 192학점 배당 기준 &amp; 전문교과 17개 교과(군)</span>
+          <span class="doc-title">마이스터고 맞춤형 교육과정 안내서</span>
+        </div>
+
+        <h2>산업수요 맞춤형 고등학교 학점 배당 기준 (&lt;표 4&gt;)</h2>
+        <p class="sub" style="margin-bottom:10px;">
+          마이스터고는 보통교과 64학점을 통합 묶음으로 유연하게 관리하고, 전문교과 80학점 이상과 자율이수 30학점을 결합해 산업 맞춤형 직무 역량을 극대화합니다.
+        </p>
+
+        <table style="margin-bottom:14px;">
+          <thead>
+            <tr>
+              <th style="width:13%;">구분</th>
+              <th style="width:22%;">교과(군)</th>
+              <th style="width:26%;">공통 과목 / 핵심 구조</th>
+              <th style="width:12%;">필수 학점</th>
+              <th style="width:27%;">편성·운영 핵심 유의사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="6" style="font-weight:800; background:#F8FBFF; color:#1B64DA;">보통<br />교과<br />(64)</td>
+              <td><strong>국어 · 수학 · 영어</strong></td>
+              <td>공통국어1·2, 공통수학1·2, 공통영어1·2</td>
+              <td class="num" style="color:#3182F6;">24 (통합)</td>
+              <td>3교과 합산 관리 · 기본수학/기본영어 대체 가능</td>
+            </tr>
+            <tr>
+              <td><strong>사회 (한국사)</strong></td>
+              <td>한국사1, 한국사2</td>
+              <td class="num" style="color:#3182F6;">6</td>
+              <td>기본 3학점×2학기 · <strong>감축 편성 불가</strong></td>
+            </tr>
+            <tr>
+              <td><strong>사회 · 과학</strong></td>
+              <td>통합사회1·2, 통합과학1·2</td>
+              <td class="num" style="color:#3182F6;">12 (통합)</td>
+              <td>사회·과학 합산 관리 · 과학탐구실험 필수 제외</td>
+            </tr>
+            <tr>
+              <td><strong>체육</strong></td>
+              <td>체육1·2, 스포츠 생활 등</td>
+              <td class="num" style="color:#3182F6;">8</td>
+              <td>매 학기 원칙 (<strong>현장실습 학년 탄력 운영</strong>)</td>
+            </tr>
+            <tr>
+              <td><strong>예술</strong></td>
+              <td>음악, 미술, 연극 등</td>
+              <td class="num" style="color:#3182F6;">6</td>
+              <td>6학점 이상 편성</td>
+            </tr>
+            <tr>
+              <td><strong>기가·정보·교양 등</strong></td>
+              <td>정보, 진로와 직업, 제2외국어 등</td>
+              <td class="num" style="color:#3182F6;">8</td>
+              <td>기술·가정/정보/제2외국어/한문/교양 합산 8</td>
+            </tr>
+            <tr>
+              <td style="font-weight:800; background:#E6F9F0; color:#00874E;">전문교과</td>
+              <td><strong>17개 전문교과(군)</strong></td>
+              <td>전문공통 + 전공일반 + 전공실무(NCS)</td>
+              <td class="num" style="color:#00874E;">80 이상</td>
+              <td>2개 이상 교과군 교차 편성 · <strong>초과 이수 허용</strong></td>
+            </tr>
+            <tr>
+              <td style="font-weight:800; background:#EEF2FF; color:#4F46E5;">자율이수</td>
+              <td><strong>학교·학생 선택</strong></td>
+              <td>세부전공 · 부전공 · 자격취득 · 산학맞춤</td>
+              <td class="num" style="color:#4F46E5;">30</td>
+              <td>학생 적성·진로 및 산업계 수요 반영 편성</td>
+            </tr>
+            <tr>
+              <td style="font-weight:800; background:#FEF3C7; color:#B45309;">창체</td>
+              <td><strong>창의적 체험활동</strong></td>
+              <td>자율·자치 / 동아리 / 진로 (3영역)</td>
+              <td class="num" style="color:#B45309;">18 (288h)</td>
+              <td>취업 역량 제고·경력 개발·인성 계발 특화</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="3">총 이수 학점 (교과 174학점 + 창의적 체험활동 18학점)</td>
+              <td class="num">192학점</td>
+              <td>3년간 졸업을 위해 이수해야 할 최소 학점</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>전문 교과 3층 구조 &amp; 17개 교과(군) 총람 (&lt;표 7&gt;)</h3>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="card">
+            <div class="pill pill-dark" style="margin-bottom:4px;">전문 공통 과목 (3과목)</div>
+            <div style="font-size:10px; color:#333D4B;">성공적인 직업 생활 · 노동 인권과 산업 안전 보건 · 디지털과 직업 생활</div>
+          </div>
+          <div class="card">
+            <div class="pill" style="margin-bottom:4px;">전공 일반 과목</div>
+            <div style="font-size:10px; color:#333D4B;">학과 직무의 기초 이론·원리 (프로그래밍, 전기 회로, 기계 제도, 스마트 공장 일반 등)</div>
+          </div>
+          <div class="card">
+            <div class="pill pill-green" style="margin-bottom:4px;">전공 실무 과목 (NCS)</div>
+            <div style="font-size:10px; color:#333D4B;">국가직무능력표준(NCS) 성취기준 적용 · 내용 영역(능력단위) 기준 실무 평가</div>
+          </div>
+        </div>
+
+        <div class="card-white" style="padding:10px 12px;">
+          <div style="font-size:10.5px; font-weight:800; color:#191F28; margin-bottom:6px;">
+            2022 개정 교육과정 17개 전문 교과(군) 전체 목록
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:4px 10px; font-size:9.8px; color:#333D4B;">
+            <div><strong>1. 경영·금융</strong> (경영사무·회계·금융)</div>
+            <div><strong>7. 건설</strong> (토목·건축시공·조경)</div>
+            <div><strong>13. 수산·해운</strong> (해양·항해·기관)</div>
+            <div><strong>2. 보건·복지</strong> (보육·복지·간호)</div>
+            <div><strong>8. 기계</strong> (기계·자동차·조선·항공)</div>
+            <div><strong>14. 전기·전자</strong> (전기·전자·반도체)</div>
+            <div><strong>3. 문화·예술·디자인·방송</strong></div>
+            <div><strong>9. 재료</strong> (금속재료·세라믹)</div>
+            <div><strong>15. 정보·통신</strong> (SW·AI·통신)</div>
+            <div><strong>4. 미용</strong> (헤어·메이크업·피부)</div>
+            <div><strong>10. 화학 공업</strong> (바이오·에너지)</div>
+            <div><strong>16. 환경·안전·소방</strong> (안전·소방)</div>
+            <div><strong>5. 관광·레저</strong> (관광·호텔)</div>
+            <div><strong>11. 섬유·의류</strong> (패션·텍스타일)</div>
+            <div><strong>17. 융복합·지식 재산</strong> (스마트공장·특허)</div>
+            <div><strong>6. 음식 조리</strong> (조리·식음료)</div>
+            <div><strong>12. 농림·축산</strong> (스마트팜·원예)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>CHAPTER 02 · 192학점 배당 기준 &amp; 전문교과 17개 교과(군)</span>
+        <span class="num">Page 3 / 6</span>
+      </div>
+    </section>
+
+    <!-- PAGE 4: 6 PRIVILEGES & ATTAINMENT CRITERIA -->
+    <section class="page">
+      <div>
+        <div class="page-header">
+          <span class="sec-tag">CHAPTER 03 · 마이스터고 6대 법정 자율권 &amp; 학점 이수 기준</span>
+          <span class="doc-title">마이스터고 맞춤형 교육과정 안내서</span>
+        </div>
+
+        <h2>마이스터고가 활용할 수 있는 6대 법정 자율권·특례</h2>
+        <p class="sub" style="margin-bottom:12px;">
+          교육과정 총론 Ⅲ장 4)항은 산업수요 맞춤형 고등학교가 산업 변화에 민첩하게 대응할 수 있도록 일반고에는 없는 폭넓은 편성·운영 특례를 보장하고 있습니다.
+        </p>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span class="pill">01. 산업수요 직접 연계 자율권</span>
+              <span style="font-size:9.5px; color:#8B95A1; font-weight:700;">총론 Ⅲ-4-카</span>
+            </div>
+            <div style="font-size:10.5px; color:#333D4B;">산업계의 수요와 직접 연계된 맞춤형 교육과정 운영이 가능하도록 시·도 교육감 지침에 따라 편성·운영의 자율권을 부여합니다.</div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span class="pill pill-green">02. 전문교과 174학점 초과 허용</span>
+              <span style="font-size:9.5px; color:#8B95A1; font-weight:700;">총론 Ⅲ-2-바</span>
+            </div>
+            <div style="font-size:10.5px; color:#333D4B;">학생의 필요와 학업 부담을 고려하되, 특성화고와 마이스터고는 <strong>전문 교과 과목에 한하여</strong> 174학점을 초과 이수할 수 있습니다.</div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span class="pill pill-purple">03. 보통↔전문 과목 교체·간주</span>
+              <span style="font-size:9.5px; color:#8B95A1; font-weight:700;">총론 Ⅲ-4-다/라</span>
+            </div>
+            <div style="font-size:10.5px; color:#333D4B;">전문교과 기초 과목을 보통교과 선택 이수로 간주하거나, 유사한 보통교과 선택 과목과 전문교과 과목을 교체 편성할 수 있습니다.</div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span class="pill pill-amber">04. NCS 재구성 &amp; 신설 과목 개설</span>
+              <span style="font-size:9.5px; color:#8B95A1; font-weight:700;">총론 Ⅲ-4-마/차</span>
+            </div>
+            <div style="font-size:10.5px; color:#333D4B;">전문교과에 최신 기술 주제를 추가하거나 NCS 능력단위를 부분 선택 운영하고, 필요 시 NCS 기반 신규 전공 실무 과목을 개설합니다.</div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span class="pill">05. 세부전공 · 부전공 · 자격 과정</span>
+              <span style="font-size:9.5px; color:#8B95A1; font-weight:700;">총론 Ⅲ-4-나</span>
+            </div>
+            <div style="font-size:10.5px; color:#333D4B;">학과 내 세부 전공, 타 교과군 연계 부전공, 국가기술자격 취득 과정을 자율 이수 30학점과 연계해 유연하게 개설합니다.</div>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span class="pill pill-green">06. 산학 공동 현장실습 &amp; 안전</span>
+              <span style="font-size:9.5px; color:#8B95A1; font-weight:700;">총론 Ⅲ-4-바/사</span>
+            </div>
+            <div style="font-size:10.5px; color:#333D4B;">학생 선택 기반 현장실습을 산학 공동 개발·평가하고, 실습 사전 산업안전보건 교육 실시 및 현장실습 학년 체육 탄력 운영을 허용합니다.</div>
+          </div>
+        </div>
+
+        <h2>학점 이수 인정 기준 &amp; 최소 성취수준 보장지도</h2>
+        <div class="card-dark" style="margin-bottom:12px;">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <div style="font-size:10.5px; font-weight:700; color:#93C5FD; margin-bottom:4px;">고교학점제 과목 이수 인정 (총론 Ⅲ-2-차/카)</div>
+              <div style="font-size:17px; font-weight:900; margin-bottom:6px;">
+                출석률 <span style="color:#60A5FA;">2/3 이상</span> &amp; 학업성취율 <span style="color:#34D399;">40% 이상</span>
+              </div>
+              <div style="font-size:10.5px; color:#CBD5E1;">
+                두 기준을 모두 충족해야 과목 학점이 취득됩니다. 미도달(I)이 예상되거나 발생한 학생은 낙인이 아닌 <strong>책임교육(예방·보충 지도)</strong>으로 이수를 지원합니다.
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08); border-radius:12px; padding:10px 12px; font-size:10px; color:#E2E8F0; line-height:1.6;">
+              <div><strong style="color:#60A5FA;">1단계 · 예방 지도 (학기 중):</strong> 진단평가로 미도달 예상 학생 조기 파악 → 맞춤형 보충 과제·멘토링</div>
+              <div><strong style="color:#34D399;">2단계 · 보충 지도 (학기 말/방학):</strong> 미도달 발생 시 과목별 보충 프로그램 이수로 학점 취득 보장</div>
+              <div><strong style="color:#FBBF24;">3단계 · 선택권 확대:</strong> 타교 공동교육과정, 학교 밖 교육(지역·산업체 기관) 이수 인정 연계</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-blue">
+          <div style="font-size:11px; font-weight:800; color:#1B64DA; margin-bottom:3px;">
+            실무 핵심 Tip · 공통과목 감축 및 대체 규칙
+          </div>
+          <div style="font-size:10.5px; color:#333D4B;">
+            • 공통 과목(공통국어·수학·영어·통합사회·통합과학)은 기본 4학점에서 <strong>1학점 범위 내 감축(최소 3학점)</strong> 가능합니다.<br />
+            • 단, <strong>한국사1·2는 기본 3학점이며 감축할 수 없습니다.</strong><br />
+            • 학생 발달 수준을 고려해 공통수학1·2 → <strong>기본수학1·2</strong>, 공통영어1·2 → <strong>기본영어1·2</strong>로 대체 편성할 수 있습니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>CHAPTER 03 · 마이스터고 6대 법정 자율권 &amp; 학점 이수 기준</span>
+        <span class="num">Page 4 / 6</span>
+      </div>
+    </section>
+
+    <!-- PAGE 5: 3 DEPARTMENT PRESETS -->
+    <section class="page">
+      <div>
+        <div class="page-header">
+          <span class="sec-tag">CHAPTER 04 · 대표 학과 3개년(6학기) 192학점 표준 편제 모델</span>
+          <span class="doc-title">마이스터고 맞춤형 교육과정 안내서</span>
+        </div>
+
+        <h2>바로 참고하는 3대 대표 마이스터고 학과 로드맵</h2>
+        <p class="sub" style="margin-bottom:12px;">
+          세 모델 모두 보통교과 73학점(필수 64+직무기초 9), 전문교과 101학점(필수 80+자율심화 21), 창체 18학점 = <strong>정확히 192학점</strong>(학기당 32학점 균형)으로 설계되었습니다.
+        </p>
+
+        <!-- Track 1 -->
+        <div class="card-white" style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:13px; font-weight:900; color:#191F28;">Track 1. AI · 소프트웨어과 <span style="color:#3182F6; font-size:11px;">(정보·통신 교과군)</span></span>
+            <span class="pill">인력 양성: AI 응용 SW 개발자 · 데이터 엔지니어</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th style="width:14%;">학년</th><th style="width:36%;">보통교과 핵심 편성</th><th style="width:50%;">전문교과 · NCS 실무 · 산학맞춤 편성</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1학년 (64)</strong></td><td>공통국어·수학·영어1·2, 한국사1·2, 통합사회1, 통합과학1, 체육1·2, 음악, 정보</td><td>프로그래밍(6), 컴퓨터 구조(3), 성공적인 직업 생활(3) + 창체(6)</td></tr>
+              <tr><td><strong>2학년 (64)</strong></td><td>통합사회2, 통합과학2, 스포츠생활1·2, 미술, 진로와 직업, 일본어, 인공지능 수학</td><td>자료 구조(4), 알고리즘 설계(4), 컴퓨터 네트워크(4), 인공지능 일반(6), 응용프로그래밍 화면구현(6)·개발(7), DB프로그래밍(6) + 창체(6)</td></tr>
+              <tr><td><strong>3학년 (64)</strong></td><td>직무 의사소통(3), 직무 영어(3)</td><td>노동인권과 산업안전보건(3), 인공지능 모델링(8), 빅데이터 분석(8), 정보보호관리(7), 시스템프로그래밍(8), IoT서비스기획(8), <strong>산학맞춤형 AI 프로젝트 실무(10)</strong> + 창체(6)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Track 2 -->
+        <div class="card-white" style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:13px; font-weight:900; color:#191F28;">Track 2. 반도체 · 전자과 <span style="color:#00A862; font-size:11px;">(전기·전자 교과군)</span></span>
+            <span class="pill pill-green">인력 양성: 반도체 공정·장비 엔지니어 · 회로 개발자</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th style="width:14%;">학년</th><th style="width:36%;">보통교과 핵심 편성</th><th style="width:50%;">전문교과 · NCS 실무 · 산학맞춤 편성</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1학년 (64)</strong></td><td>공통국어·수학·영어1·2, 한국사1·2, 통합과학1, 통합사회1, 체육1·2, 음악, 정보</td><td>전기 회로(6), 전자 회로(6) + 창체(6)</td></tr>
+              <tr><td><strong>2학년 (64)</strong></td><td>통합사회2, 통합과학2, 스포츠생활1·2, 미술, 진로와 직업, 일본어, 직무 수학</td><td>디지털 논리 회로(4), 전기·전자 측정(4), 반도체 재료(4), 성공적인 직업 생활(4), 전자 제어(5), 반도체 제조(8), 반도체 개발(8) + 창체(6)</td></tr>
+              <tr><td><strong>3학년 (64)</strong></td><td>직무 영어(3), 직무 의사소통(3)</td><td>노동인권과 산업안전보건(3), 반도체 장비(9), 디스플레이 생산(7), 자동제어시스템 운영(7), 전자제품 생산(8), 로봇 하드웨어 설계(8), <strong>산학맞춤형 반도체 공정 실무(10)</strong> + 창체(6)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Track 3 -->
+        <div class="card-white">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:13px; font-weight:900; color:#191F28;">Track 3. 스마트기계 · 로봇과 <span style="color:#4F46E5; font-size:11px;">(기계 × 융복합·지식재산)</span></span>
+            <span class="pill pill-purple">인력 양성: 스마트팩토리 설비·로봇 제어 명장</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th style="width:14%;">학년</th><th style="width:36%;">보통교과 핵심 편성</th><th style="width:50%;">전문교과 · NCS 실무 · 산학맞춤 편성</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1학년 (64)</strong></td><td>공통국어·수학·영어1·2, 한국사1·2, 통합과학1, 통합사회1, 체육1·2, 미술, 정보</td><td>기계 제도(6), 기계 기초 공작(6) + 창체(6)</td></tr>
+              <tr><td><strong>2학년 (64)</strong></td><td>통합사회2, 통합과학2, 스포츠생활1·2, 음악, 진로와 직업, 중국어, 직무 수학</td><td>스마트 공장 일반(4), 로봇 하드웨어 설계(6), 3D 프린터용 제품 제작(6), 스마트 공장 설계와 구축(6), 로봇 기구 개발(8), 로봇 SW 개발(7) + 창체(6)</td></tr>
+              <tr><td><strong>3학년 (64)</strong></td><td>직무 의사소통(3), 직무 영어(3)</td><td>노동인권과 산업안전보건(3), 성공적인 직업 생활(3), 발명·특허 기초(4), 스마트 설비 실무(10), 로봇 지능 개발(9), 로봇 유지 보수(11), <strong>산학맞춤형 스마트팩토리 실무(12)</strong> + 창체(6)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>CHAPTER 04 · 3대 대표 학과 3개년 192학점 표준 편제 모델</span>
+        <span class="num">Page 5 / 6</span>
+      </div>
+    </section>
+
+    <!-- PAGE 6: ROLE CHECKLISTS & FAQ -->
+    <section class="page">
+      <div>
+        <div class="page-header">
+          <span class="sec-tag">CHAPTER 05 · 주체별 실행 체크리스트 &amp; 총론 FAQ</span>
+          <span class="doc-title">마이스터고 맞춤형 교육과정 안내서</span>
+        </div>
+
+        <h2>교사 · 학생/학부모 · 산업체 역할별 실무 체크리스트</h2>
+        <p class="sub" style="margin-bottom:12px;">
+          교육과정은 학교 혼자 만드는 문서가 아니라 교사·학생·산업체가 함께 설계하고 운영하는 약속입니다. 각 주체별 핵심 실행 항목을 점검하세요.
+        </p>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card-white">
+            <div class="pill" style="margin-bottom:8px;">교사 · 교육과정 담당자</div>
+            <ul class="check-list">
+              <li><span class="chk-box"></span><span>교육과정 위원회에 산업계 전문가 참여 위촉</span></li>
+              <li><span class="chk-box"></span><span>보통교과 64학점 세부 6개 영역 충족 검증</span></li>
+              <li><span class="chk-box"></span><span>전문교과 80학점 이상 &amp; NCS 능력단위 매핑</span></li>
+              <li><span class="chk-box"></span><span>고시 외 신설 과목 시·도 교육감 승인 절차 확인</span></li>
+              <li><span class="chk-box"></span><span>학기 단위 평가 및 최소 성취수준 보장지도 계획</span></li>
+              <li><span class="chk-box"></span><span>실습 사전 산업안전보건 교육·안전장구 점검</span></li>
+            </ul>
+          </div>
+
+          <div class="card-white">
+            <div class="pill pill-green" style="margin-bottom:8px;">학생 · 학부모</div>
+            <ul class="check-list">
+              <li><span class="chk-box"></span><span>학과 인력 양성 유형과 목표 취업 직무 탐색</span></li>
+              <li><span class="chk-box"></span><span>1학년 공통과목 기초학력 및 이수 요건 확인</span></li>
+              <li><span class="chk-box"></span><span>2~3학년 세부전공·부전공·자격 과정 선택</span></li>
+              <li><span class="chk-box"></span><span>출석률 2/3 &amp; 성취율 40% 학점 이수 기준 숙지</span></li>
+              <li><span class="chk-box"></span><span>타교 공동교육과정·학교 밖 교육 기회 활용</span></li>
+              <li><span class="chk-box"></span><span>3학년 현장실습 참여 선택 및 경력 포트폴리오 완성</span></li>
+            </ul>
+          </div>
+
+          <div class="card-white">
+            <div class="pill pill-purple" style="margin-bottom:8px;">협약 산업체 · 전문가</div>
+            <ul class="check-list">
+              <li><span class="chk-box"></span><span>기업 핵심 직무 변화와 필요 기술 학교에 공유</span></li>
+              <li><span class="chk-box"></span><span>전문교과 내용 요소 추가 및 NCS 능력단위 자문</span></li>
+              <li><span class="chk-box"></span><span>산학맞춤형 고시 외 신설 실무 과목 공동 제안</span></li>
+              <li><span class="chk-box"></span><span>학교 밖 교육(기업 연수·실습) 학점 인정 연계</span></li>
+              <li><span class="chk-box"></span><span>현장실습 프로그램 공동 개발 및 과정·결과 평가</span></li>
+              <li><span class="chk-box"></span><span>현장 산업안전보건 기준 준수 및 멘토 배정</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:8px;">처음 보면 가장 많이 헷갈리는 총론 FAQ 5선</h3>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+          <div class="card" style="padding:9px 12px;">
+            <div style="font-size:11px; font-weight:800; color:#191F28;">Q1. 한국사1·2도 다른 공통과목처럼 1학점 줄여서 2학점으로 운영할 수 있나요?</div>
+            <div style="font-size:10px; color:#4E5968; margin-top:2px;"><strong>아니요.</strong> 공통국어·수학·영어·통합사회·통합과학은 기본 4학점에서 1학점 감축이 가능하지만, 한국사1·2는 기본 3학점이며 감축할 수 없습니다.</div>
+          </div>
+          <div class="card" style="padding:9px 12px;">
+            <div style="font-size:11px; font-weight:800; color:#191F28;">Q2. 마이스터고는 192학점을 넘겨서 편성해도 되나요?</div>
+            <div style="font-size:10px; color:#4E5968; margin-top:2px;"><strong>네, 전문교과에 한해 가능합니다.</strong> 총론 Ⅲ-2-바에 따라 특성화고와 마이스터고는 전문교과 과목에 한해 174학점을 초과 이수할 수 있습니다.</div>
+          </div>
+          <div class="card" style="padding:9px 12px;">
+            <div style="font-size:11px; font-weight:800; color:#191F28;">Q3. 3학년 2학기에 현장실습을 나가는데 체육은 꼭 매 학기 편성해야 하나요?</div>
+            <div style="font-size:10px; color:#4E5968; margin-top:2px;"><strong>탄력 운영이 가능합니다.</strong> 체육은 매 학기 이수가 원칙이지만, 특성화고·마이스터고의 현장실습 학년(학기)에는 탄력적으로 조정할 수 있습니다.</div>
+          </div>
+          <div class="card" style="padding:9px 12px;">
+            <div style="font-size:11px; font-weight:800; color:#191F28;">Q4. 타 학과 과목이나 다른 전문교과(군) 과목을 섞어서 편성해도 되나요?</div>
+            <div style="font-size:10px; color:#4E5968; margin-top:2px;"><strong>적극 권장됩니다.</strong> 총론 Ⅲ-4-가-(2)에 따라 두 개 이상의 전문교과(군)를 선택해 융합 편성하거나 부전공 과정을 개설할 수 있습니다.</div>
+          </div>
+          <div class="card" style="padding:9px 12px;">
+            <div style="font-size:11px; font-weight:800; color:#191F28;">Q5. 학업성취율이 40% 미만이면 바로 유급되나요?</div>
+            <div style="font-size:10px; color:#4E5968; margin-top:2px;"><strong>아닙니다.</strong> 학교가 학기 중 예방 지도와 학기 말 보충 지도(최소 성취수준 보장지도)를 제공하며, 이를 이수하면 학점을 취득할 수 있습니다.</div>
+          </div>
+        </div>
+
+        <div class="card-dark" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px;">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:#FFFFFF;">인터랙티브 3개년 설계 스튜디오 &amp; 모션 발표자료와 함께 활용하세요</div>
+            <div style="font-size:10px; color:#94A3B8; margin-top:2px;">웹 플랫폼에서 학과 프리셋을 불러와 학점을 직접 조정하고 엑셀(CSV) 편제표를 즉시 내려받을 수 있습니다.</div>
+          </div>
+          <span class="pill" style="background:#3182F6; color:#FFFFFF; flex-shrink:0;">마이스터 교육과정 랩</span>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>CHAPTER 05 · 주체별 실행 체크리스트 &amp; 총론 FAQ</span>
+        <span class="num">Page 6 / 6</span>
+      </div>
+    </section>
+  </body>
+</html>
