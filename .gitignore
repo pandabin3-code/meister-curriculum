@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Motion production intermediate build artifacts
+motion-production/*.wav
+motion-production/*.mp4
+motion-production/*.log
+motion-production/qa_frames/

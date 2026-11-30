@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1.0" />
+    <title>Teacher Motion Graphics Renderer (1920x1080)</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: "Pretendard", "Malgun Gothic", sans-serif;
+        background: #0D1321;
+        word-break: keep-all;
+        -webkit-font-smoothing: antialiased;
+      }
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      #fxCanvas {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        pointer-events: none;
+        z-index: 40;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        padding: 84px 116px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        will-change: opacity, transform;
+      }
+      .scene-dark {
+        background: radial-gradient(circle at 18% 18%, #16294D 0%, #0D1321 56%, #070B14 100%);
+        color: #FFFFFF;
+      }
+      .scene-light {
+        background: linear-gradient(155deg, #FFFFFF 0%, #F3F6FA 100%);
+        color: #191F28;
+      }
+      .num { font-variant-numeric: tabular-nums; }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        align-self: flex-start;
+        margin-bottom: 22px;
+      }
+      .eyebrow-dark {
+        background: rgba(49, 130, 246, 0.22);
+        color: #93C5FD;
+        border: 1.5px solid rgba(96, 165, 250, 0.35);
+      }
+      .eyebrow-light {
+        background: #E8F3FF;
+        color: #1B64DA;
+      }
+      .grad-text {
+        background: linear-gradient(95deg, #60A5FA 0%, #3182F6 48%, #34D399 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .card-light {
+        background: #FFFFFF;
+        border-radius: 30px;
+        border: 1.5px solid rgba(0, 27, 55, 0.08);
+        box-shadow: 0 14px 40px rgba(0, 27, 55, 0.06);
+      }
+      .card-dark {
+        background: rgba(255, 255, 255, 0.065);
+        border-radius: 30px;
+        border: 1.5px solid rgba(255, 255, 255, 0.12);
+      }
+      .delta-down {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: #FFEBEE;
+        color: #D92D20;
+        font-size: 22px;
+        font-weight: 900;
+        border: 1.5px solid rgba(240, 68, 82, 0.28);
+      }
+      .delta-up {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: #E6F9F0;
+        color: #00874E;
+        font-size: 22px;
+        font-weight: 900;
+        border: 1.5px solid rgba(0, 196, 113, 0.35);
+      }
+      .progress-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 6px;
+        background: linear-gradient(90deg, #3182F6, #00C471);
+        z-index: 60;
+      }
+      .watermark {
+        position: absolute;
+        bottom: 34px;
+        right: 54px;
+        font-size: 17px;
+        font-weight: 700;
+        z-index: 50;
+        letter-spacing: -0.01em;
+      }
+      #fadeOverlay {
+        position: absolute;
+        inset: 0;
+        background: #070B14;
+        opacity: 0;
+        z-index: 80;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div class="progress-top" id="topBar" style="width:0%"></div>
+      <canvas id="fxCanvas" width="1920" height="1080"></canvas>
+
+      <!-- ================= SCENE 1: OPENING KINETIC TITLE (0.0 - 6.5s) ================= -->
+      <section class="scene scene-dark" id="s1">
+        <div id="s1_orb1" style="position:absolute; width:640px; height:640px; border-radius:50%; background:radial-gradient(circle, rgba(49,130,246,0.42), transparent 70%); top:-160px; right:-80px;"></div>
+        <div id="s1_orb2" style="position:absolute; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle, rgba(0,196,113,0.34), transparent 70%); bottom:-150px; left:-60px;"></div>
+
+        <div style="position:relative; z-index:5;">
+          <div class="eyebrow eyebrow-dark" id="s1_badge">● 교육부 고시 제2022-33호 · 교사 · 교육과정 담당자 핵심 브리핑</div>
+          <h1 id="s1_title" style="font-size:92px; font-weight:900; letter-spacing:-0.035em; line-height:1.14; margin-bottom:28px;">
+            2022 개정 교육과정 총론,<br />
+            <span class="grad-text">마이스터고의 언어로</span><br />
+            68초 만에 끝내기
+          </h1>
+          <p id="s1_sub" style="font-size:30px; color:#B8C7DC; font-weight:500; line-height:1.5; max-width:1180px;">
+            단위에서 학점으로의 전환, 보통 64 · 전문 80+ 구조, 6대 법정 자율권과 책임 이수 기준까지<br />
+            신규·전입 교사와 담당자가 꼭 알아야 할 핵심만 직관적으로 정리했습니다.
+          </p>
+
+          <div style="display:flex; gap:20px; margin-top:52px;" id="s1_pills">
+            <div class="card-dark" style="padding:22px 34px; display:flex; align-items:center; gap:16px;">
+              <span style="width:14px; height:14px; border-radius:50%; background:#3182F6; box-shadow:0 0 18px #3182F6;"></span>
+              <span style="font-size:24px; font-weight:800;">총 192학점 체제</span>
+            </div>
+            <div class="card-dark" style="padding:22px 34px; display:flex; align-items:center; gap:16px;">
+              <span style="width:14px; height:14px; border-radius:50%; background:#00C471; box-shadow:0 0 18px #00C471;"></span>
+              <span style="font-size:24px; font-weight:800;">마이스터고 6대 특례</span>
+            </div>
+            <div class="card-dark" style="padding:22px 34px; display:flex; align-items:center; gap:16px;">
+              <span style="width:14px; height:14px; border-radius:50%; background:#F59E0B; box-shadow:0 0 18px #F59E0B;"></span>
+              <span style="font-size:24px; font-weight:800;">출석 2/3 · 성취 40%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 2: INTUITIVE DECREASE SHIFT (6.5 - 16.5s) ================= -->
+      <section class="scene scene-light" id="s2">
+        <div class="eyebrow eyebrow-light" id="s2_badge">STEP 01 · 체제 전환 (2015 단위제 → 2022 학점제)</div>
+        <h2 id="s2_title" style="font-size:66px; font-weight:900; letter-spacing:-0.03em; line-height:1.18; margin-bottom:14px;">
+          수업의 무게는 <span style="color:#F04452;">덜어내고</span>, 배움의 깊이는 <span style="color:#3182F6;">키웁니다</span>
+        </h2>
+        <p id="s2_sub" style="font-size:25px; color:#4E5968; margin-bottom:46px;">
+          총 이수량·수업 횟수·창체 영역이 적정화되며 학기 단위 완결형 교육과정으로 전환됩니다.
+        </p>
+
+        <div style="display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:28px;">
+          <!-- Card 1: 204 -> 192 -->
+          <div class="card-light" id="s2_c1" style="padding:40px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:26px;">
+              <span style="font-size:22px; font-weight:800; color:#4E5968;">3년 총 이수 기준</span>
+              <span class="delta-down num" id="s2_d1">▼ -12 경감</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:18px; margin-bottom:24px;">
+              <div style="position:relative; display:inline-block;">
+                <span class="num" style="font-size:44px; font-weight:800; color:#94A3B8;">204단위</span>
+                <div id="s2_strike1" style="position:absolute; left:0; top:52%; height:5px; width:0%; background:#F04452; border-radius:4px;"></div>
+              </div>
+              <span style="font-size:36px; font-weight:900; color:#3182F6;">→</span>
+              <span class="num" id="s2_num1" style="font-size:78px; font-weight:900; color:#3182F6; line-height:1;">204</span>
+              <span style="font-size:28px; font-weight:800; color:#3182F6;">학점</span>
+            </div>
+            <!-- Shrinking bar visualization -->
+            <div style="height:26px; background:#F2F4F6; border-radius:13px; overflow:hidden; position:relative; margin-bottom:18px;">
+              <div id="s2_bar1_ghost" style="position:absolute; inset:0; width:100%; background:#E2E8F0; border-radius:13px;"></div>
+              <div id="s2_bar1" style="position:relative; height:100%; width:100%; background:linear-gradient(90deg, #3182F6, #60A5FA); border-radius:13px;"></div>
+            </div>
+            <p style="font-size:21px; color:#4E5968; font-weight:600;">교과 174학점 + 창의적 체험활동 18학점</p>
+          </div>
+
+          <!-- Card 2: 17 -> 16 -->
+          <div class="card-light" id="s2_c2" style="padding:40px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:26px;">
+              <span style="font-size:22px; font-weight:800; color:#4E5968;">1학점 수업량</span>
+              <span class="delta-down num" id="s2_d2">▼ -1회</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:24px;">
+              <span class="num" style="font-size:38px; font-weight:800; color:#94A3B8; text-decoration:line-through;">17회</span>
+              <span style="font-size:32px; font-weight:900; color:#00A862;">→</span>
+              <span class="num" id="s2_num2" style="font-size:74px; font-weight:900; color:#00A862; line-height:1;">17</span>
+              <span style="font-size:26px; font-weight:800; color:#00A862;">회</span>
+            </div>
+            <div style="height:26px; background:#F2F4F6; border-radius:13px; overflow:hidden; margin-bottom:18px;">
+              <div id="s2_bar2" style="height:100%; width:100%; background:linear-gradient(90deg, #00C471, #34D399); border-radius:13px;"></div>
+            </div>
+            <p style="font-size:20px; color:#4E5968; font-weight:600;">50분 × 16회 · <strong>학기 단위 완결</strong></p>
+          </div>
+
+          <!-- Card 3: 창체 24(4영역) -> 18(3영역) -->
+          <div class="card-light" id="s2_c3" style="padding:40px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:26px;">
+              <span style="font-size:22px; font-weight:800; color:#4E5968;">창의적 체험활동</span>
+              <span class="delta-down num" id="s2_d3">▼ -6 · 3영역</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:24px;">
+              <span class="num" style="font-size:38px; font-weight:800; color:#94A3B8; text-decoration:line-through;">24단위</span>
+              <span style="font-size:32px; font-weight:900; color:#6366F1;">→</span>
+              <span class="num" id="s2_num3" style="font-size:74px; font-weight:900; color:#4F46E5; line-height:1;">24</span>
+              <span style="font-size:26px; font-weight:800; color:#4F46E5;">학점</span>
+            </div>
+            <div style="height:26px; background:#F2F4F6; border-radius:13px; overflow:hidden; margin-bottom:18px;">
+              <div id="s2_bar3" style="height:100%; width:100%; background:linear-gradient(90deg, #6366F1, #818CF8); border-radius:13px;"></div>
+            </div>
+            <p style="font-size:20px; color:#4E5968; font-weight:600;">288시간 · 자율·동아리·진로 특화</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 3: GENERAL vs MEISTER DRAMATIC RACE (16.5 - 27.5s) ================= -->
+      <section class="scene scene-light" id="s3">
+        <div class="eyebrow eyebrow-light" id="s3_badge">STEP 02 · 일반고(&lt;표 3&gt;) vs 마이스터고(&lt;표 4&gt;)</div>
+        <h2 id="s3_title" style="font-size:66px; font-weight:900; letter-spacing:-0.03em; line-height:1.18; margin-bottom:14px;">
+          보통교과는 <span style="color:#3182F6;">20학점 줄이고</span>, 전문교과는 <span style="color:#00A862;">80학점+ 극대화</span>
+        </h2>
+        <p id="s3_sub" style="font-size:25px; color:#4E5968; margin-bottom:40px;">
+          마이스터고는 산업 현장 직무 역량 집중을 위해 일반고와 완전히 다른 배당 구조를 적용합니다.
+        </p>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-bottom:28px;">
+          <!-- Left: 보통교과 84 -> 64 (DECREASE) -->
+          <div class="card-light" id="s3_left" style="padding:42px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:26px;">
+              <span style="font-size:28px; font-weight:900; color:#191F28;">보통교과 필수 학점</span>
+              <span class="delta-down num" id="s3_d_down">▼ -20학점 경감</span>
+            </div>
+
+            <div style="margin-bottom:26px;">
+              <div style="display:flex; justify-content:space-between; font-size:21px; font-weight:700; color:#6B7684; margin-bottom:10px;">
+                <span>일반 고등학교</span><span class="num">84학점</span>
+              </div>
+              <div style="height:34px; background:#F2F4F6; border-radius:17px; overflow:hidden;">
+                <div style="width:84%; height:100%; background:#CBD5E1; border-radius:17px;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:24px; font-weight:900; color:#3182F6; margin-bottom:10px;">
+                <span>마이스터고 (통합 유연화)</span>
+                <span class="num" id="s3_num_common">84학점</span>
+              </div>
+              <div style="height:44px; background:#E8F3FF; border-radius:22px; overflow:hidden; position:relative;">
+                <div id="s3_bar_common" style="width:84%; height:100%; background:linear-gradient(90deg, #1B64DA, #3182F6); border-radius:22px; display:flex; align-items:center; justify-content:flex-end; padding-right:20px; color:#FFF; font-weight:900; font-size:20px;">
+                  64
+                </div>
+              </div>
+            </div>
+            <p style="font-size:20px; color:#4E5968; margin-top:22px; font-weight:600;">
+              국·수·영 <strong>24학점 통합</strong> · 통합사회/과학 <strong>12학점 통합</strong> 관리
+            </p>
+          </div>
+
+          <!-- Right: 전문교과 0 -> 80+ (DRAMATIC INCREASE!) -->
+          <div class="card-light" id="s3_right" style="padding:42px; border:2px solid rgba(0,196,113,0.35); background:linear-gradient(160deg, #FFFFFF 0%, #F0FDF6 100%);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:26px;">
+              <span style="font-size:28px; font-weight:900; color:#191F28;">전문교과 필수 학점</span>
+              <span class="delta-up num" id="s3_d_up">▲ +80학점 이상!</span>
+            </div>
+
+            <div style="margin-bottom:26px;">
+              <div style="display:flex; justify-content:space-between; font-size:21px; font-weight:700; color:#6B7684; margin-bottom:10px;">
+                <span>일반 고등학교</span><span class="num">0학점 (필요 시 선택)</span>
+              </div>
+              <div style="height:34px; background:#F2F4F6; border-radius:17px; overflow:hidden;">
+                <div style="width:6%; height:100%; background:#CBD5E1; border-radius:17px;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:24px; font-weight:900; color:#00A862; margin-bottom:10px;">
+                <span>마이스터고 (NCS 실무)</span>
+                <span class="num" id="s3_num_spec">0학점+</span>
+              </div>
+              <div style="height:44px; background:#E6F9F0; border-radius:22px; overflow:hidden; position:relative;">
+                <div id="s3_bar_spec" style="width:4%; height:100%; background:linear-gradient(90deg, #00A862, #00D67D); border-radius:22px; display:flex; align-items:center; justify-content:flex-end; padding-right:20px; color:#FFF; font-weight:900; font-size:20px; box-shadow:0 0 24px rgba(0,196,113,0.45);">
+                  80+
+                </div>
+              </div>
+            </div>
+            <p style="font-size:20px; color:#006B3D; margin-top:22px; font-weight:700;">
+              17개 전문교과(군) 교차 편성 · <strong>174학점 초과 이수 허용</strong>
+            </p>
+          </div>
+        </div>
+
+        <div id="s3_footer" class="card-light" style="padding:24px 36px; display:flex; justify-content:space-between; align-items:center; background:#191F28; color:#FFFFFF;">
+          <span style="font-size:23px; font-weight:800;">여기에 <span style="color:#A5B4FC;">자율이수 30학점</span>(세부·부전공) + <span style="color:#FBBF24;">창체 18학점</span>을 더해 완성</span>
+          <span class="num" style="font-size:28px; font-weight:900; color:#60A5FA;">= 총 192학점</span>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 4: 192 STACK & KOREAN HISTORY SPOTLIGHT (27.5 - 38.0s) ================= -->
+      <section class="scene scene-dark" id="s4">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:26px;">
+          <div>
+            <div class="eyebrow eyebrow-dark" id="s4_badge">STEP 03 · 192학점 설계 공식 &amp; 법정 주의사항</div>
+            <h2 id="s4_title" style="font-size:62px; font-weight:900; letter-spacing:-0.03em; line-height:1.18;">
+              보통교과 64학점 세부 검증, <span style="color:#FBBF24;">이것만은 절대 주의!</span>
+            </h2>
+          </div>
+          <div id="s4_total_box" style="text-align:right;">
+            <div style="font-size:20px; color:#93C5FD; font-weight:700;">총 이수 기준</div>
+            <div class="num" id="s4_total_num" style="font-size:68px; font-weight:900; color:#FFFFFF; line-height:1;">0<span style="font-size:28px; color:#60A5FA;">학점</span></div>
+          </div>
+        </div>
+
+        <!-- Giant Animated 4-Segment Stack Bar -->
+        <div style="display:flex; height:104px; border-radius:28px; padding:10px; gap:10px; background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.14); margin-bottom:44px;">
+          <div id="s4_seg1" style="width:0%; background:linear-gradient(90deg, #1B64DA, #3182F6); border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; white-space:nowrap;">
+            <span class="num" style="font-size:32px; font-weight:900;">64</span>
+            <span style="font-size:17px; font-weight:700; opacity:0.9;">보통교과 필수</span>
+          </div>
+          <div id="s4_seg2" style="width:0%; background:linear-gradient(90deg, #00A862, #00C471); border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; white-space:nowrap;">
+            <span class="num" style="font-size:34px; font-weight:900;">80+</span>
+            <span style="font-size:17px; font-weight:700; opacity:0.9;">전문교과 필수 (NCS)</span>
+          </div>
+          <div id="s4_seg3" style="width:0%; background:linear-gradient(90deg, #4F46E5, #6366F1); border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; white-space:nowrap;">
+            <span class="num" style="font-size:30px; font-weight:900;">30</span>
+            <span style="font-size:16px; font-weight:700; opacity:0.9;">자율 이수</span>
+          </div>
+          <div id="s4_seg4" style="width:0%; background:linear-gradient(90deg, #D97706, #F59E0B); border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; white-space:nowrap;">
+            <span class="num" style="font-size:28px; font-weight:900;">18</span>
+            <span style="font-size:15px; font-weight:700; opacity:0.9;">창체</span>
+          </div>
+        </div>
+
+        <!-- 6 Common Buckets with Spotlight on 한국사 6학점 감축 불가 -->
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; margin-bottom:28px;">
+          <div class="card-dark s4_chip" id="s4_b1" style="padding:26px 30px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:24px; font-weight:800;">국어 · 수학 · 영어</div>
+              <div style="font-size:17px; color:#94A3B8; margin-top:4px;">3교과 통합 관리 · 기본 대체 가능</div>
+            </div>
+            <span class="num" style="font-size:36px; font-weight:900; color:#60A5FA;">24</span>
+          </div>
+
+          <!-- SPOTLIGHT TARGET: 한국사 6학점 감축 불가 -->
+          <div class="card-dark" id="s4_b_his" style="padding:26px 30px; display:flex; justify-content:space-between; align-items:center; position:relative; border:2px solid rgba(255,255,255,0.12);">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:25px; font-weight:900; color:#FFFFFF;">한국사 1·2</span>
+                <span id="s4_lock_badge" style="padding:4px 12px; border-radius:999px; background:#F04452; color:#FFFFFF; font-size:15px; font-weight:900; opacity:0;">★ 감축 불가!</span>
+              </div>
+              <div style="font-size:17px; color:#FDE68A; margin-top:4px; font-weight:700;">기본 3학점×2학기 · 1학점 감축 금지</div>
+            </div>
+            <span class="num" style="font-size:40px; font-weight:900; color:#FBBF24;">6</span>
+          </div>
+
+          <div class="card-dark s4_chip" id="s4_b3" style="padding:26px 30px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:24px; font-weight:800;">통합사회 · 통합과학</div>
+              <div style="font-size:17px; color:#94A3B8; margin-top:4px;">사회·과학 통합 12학점 편성</div>
+            </div>
+            <span class="num" style="font-size:36px; font-weight:900; color:#60A5FA;">12</span>
+          </div>
+
+          <div class="card-dark s4_chip" id="s4_b4" style="padding:26px 30px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:24px; font-weight:800;">체육</div>
+              <div style="font-size:17px; color:#94A3B8; margin-top:4px;">현장실습 학년 탄력 운영 허용</div>
+            </div>
+            <span class="num" style="font-size:36px; font-weight:900; color:#34D399;">8</span>
+          </div>
+
+          <div class="card-dark s4_chip" id="s4_b5" style="padding:26px 30px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:24px; font-weight:800;">예술</div>
+              <div style="font-size:17px; color:#94A3B8; margin-top:4px;">음악 · 미술 · 연극 등</div>
+            </div>
+            <span class="num" style="font-size:36px; font-weight:900; color:#F472B6;">6</span>
+          </div>
+
+          <div class="card-dark s4_chip" id="s4_b6" style="padding:26px 30px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:24px; font-weight:800;">기가 · 정보 · 교양</div>
+              <div style="font-size:17px; color:#94A3B8; margin-top:4px;">정보 · 진로와 직업 · 제2외국어</div>
+            </div>
+            <span class="num" style="font-size:36px; font-weight:900; color:#A5B4FC;">8</span>
+          </div>
+        </div>
+
+        <div id="s4_callout" style="display:flex; gap:18px; align-items:center; padding:20px 30px; border-radius:20px; background:rgba(0,196,113,0.14); border:1.5px solid rgba(52,211,153,0.35);">
+          <span style="padding:6px 14px; border-radius:999px; background:#00C471; color:#FFF; font-size:17px; font-weight:900;">마이스터고 체크</span>
+          <span style="font-size:22px; font-weight:700; color:#ECFDF5;">
+            일반고 필수인 <strong>「과학탐구실험 1·2」는 마이스터고 필수에서 제외</strong>되며, 기본수학·기본영어 대체 편성이 가능합니다.
+          </span>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 5: 6 STATUTORY PRIVILEGES (38.0 - 48.0s) ================= -->
+      <section class="scene scene-light" id="s5">
+        <div class="eyebrow eyebrow-light" id="s5_badge">STEP 04 · 마이스터고 6대 법정 자율권 &amp; 특례</div>
+        <h2 id="s5_title" style="font-size:64px; font-weight:900; letter-spacing:-0.03em; line-height:1.18; margin-bottom:34px;">
+          담당자가 꼭 활용해야 할 <span style="color:#3182F6;">총론 치트키 6가지</span>
+        </h2>
+
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;">
+          <div class="card-light" id="s5_p1" style="padding:32px; border-top:6px solid #3182F6;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
+              <span style="padding:6px 14px; border-radius:10px; background:#E8F3FF; color:#1B64DA; font-size:16px; font-weight:800;">★ 마이스터 전용</span>
+              <span style="font-size:16px; font-weight:700; color:#8B95A1;">총론 Ⅲ-4-카</span>
+            </div>
+            <div style="font-size:26px; font-weight:900; margin-bottom:10px;">01. 산업수요 직접 연계</div>
+            <p style="font-size:19px; color:#4E5968; line-height:1.5;">첨단 산업 변화를 즉각 반영하는 맞춤형 편성·운영 자율권 보장</p>
+          </div>
+
+          <div class="card-light" id="s5_p2" style="padding:32px; border-top:6px solid #00C471;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
+              <span style="padding:6px 14px; border-radius:10px; background:#E6F9F0; color:#00874E; font-size:16px; font-weight:800;">▲ 174 초과 허용</span>
+              <span style="font-size:16px; font-weight:700; color:#8B95A1;">총론 Ⅲ-2-바</span>
+            </div>
+            <div style="font-size:26px; font-weight:900; margin-bottom:10px;">02. 전문교과 초과 이수</div>
+            <p style="font-size:19px; color:#4E5968; line-height:1.5;">전문교과 과목에 한해 교과(군) 174학점을 넘어 심화 편성 가능</p>
+          </div>
+
+          <div class="card-light" id="s5_p3" style="padding:32px; border-top:6px solid #6366F1;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
+              <span style="padding:6px 14px; border-radius:10px; background:#EEF2FF; color:#4F46E5; font-size:16px; font-weight:800;">⇄ 상호 교체·간주</span>
+              <span style="font-size:16px; font-weight:700; color:#8B95A1;">총론 Ⅲ-4-다/라</span>
+            </div>
+            <div style="font-size:26px; font-weight:900; margin-bottom:10px;">03. 보통↔전문 유연 교체</div>
+            <p style="font-size:19px; color:#4E5968; line-height:1.5;">유사 과목 교체 편성 및 전문기초 과목의 보통교과 이수 간주</p>
+          </div>
+
+          <div class="card-light" id="s5_p4" style="padding:32px; border-top:6px solid #F59E0B;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
+              <span style="padding:6px 14px; border-radius:10px; background:#FEF3C7; color:#B45309; font-size:16px; font-weight:800;">＋ NCS 재구성</span>
+              <span style="font-size:16px; font-weight:700; color:#8B95A1;">총론 Ⅲ-4-마/차</span>
+            </div>
+            <div style="font-size:26px; font-weight:900; margin-bottom:10px;">04. 고시 외 신설 과목</div>
+            <p style="font-size:19px; color:#4E5968; line-height:1.5;">NCS 능력단위 부분 선택·내용 추가 및 신규 전공 실무 과목 개설</p>
+          </div>
+
+          <div class="card-light" id="s5_p5" style="padding:32px; border-top:6px solid #EC4899;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
+              <span style="padding:6px 14px; border-radius:10px; background:#FCE7F3; color:#BE185D; font-size:16px; font-weight:800;">◈ 융합 트랙</span>
+              <span style="font-size:16px; font-weight:700; color:#8B95A1;">총론 Ⅲ-4-나</span>
+            </div>
+            <div style="font-size:26px; font-weight:900; margin-bottom:10px;">05. 세부·부전공·자격</div>
+            <p style="font-size:19px; color:#4E5968; line-height:1.5;">2개 이상 전문교과(군) 교차 선택으로 융합 부전공·자격 과정 운영</p>
+          </div>
+
+          <div class="card-light" id="s5_p6" style="padding:32px; border-top:6px solid #0EA5E9;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
+              <span style="padding:6px 14px; border-radius:10px; background:#E0F2FE; color:#0369A1; font-size:16px; font-weight:800;">✓ 현장 밀착</span>
+              <span style="font-size:16px; font-weight:700; color:#8B95A1;">총론 Ⅲ-4-바/사</span>
+            </div>
+            <div style="font-size:26px; font-weight:900; margin-bottom:10px;">06. 산학 공동 현장실습</div>
+            <p style="font-size:19px; color:#4E5968; line-height:1.5;">현장실습 산학 공동 개발·평가, 안전 사전교육 및 체육 탄력 조정</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 6: DUAL GAUGES & RESPONSIBILITY (48.0 - 56.5s) ================= -->
+      <section class="scene scene-dark" id="s6">
+        <div class="eyebrow eyebrow-dark" id="s6_badge">STEP 05 · 학점 이수 인정 &amp; 최소 성취수준 보장지도</div>
+        <h2 id="s6_title" style="font-size:64px; font-weight:900; letter-spacing:-0.03em; line-height:1.18; margin-bottom:44px;">
+          학점 취득의 두 조건, 그리고 <span class="grad-text">책임 보장지도</span>
+        </h2>
+
+        <div style="display:grid; grid-template-columns:1fr 0.75fr 1fr; gap:26px; align-items:center; margin-bottom:40px;">
+          <!-- Left Gauge: 출석률 2/3 -->
+          <div class="card-dark" style="padding:38px; display:flex; flex-direction:column; align-items:center;">
+            <svg width="260" height="260" viewBox="0 0 260 260">
+              <circle cx="130" cy="130" r="106" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="22" />
+              <circle id="s6_ring1" cx="130" cy="130" r="106" fill="none" stroke="#3182F6" stroke-width="22" stroke-linecap="round"
+                stroke-dasharray="666" stroke-dashoffset="666" transform="rotate(-90 130 130)" />
+              <text x="130" y="122" text-anchor="middle" fill="#93C5FD" font-size="22" font-weight="800">출석률 기준</text>
+              <text id="s6_val1" x="130" y="168" text-anchor="middle" fill="#FFFFFF" font-size="52" font-weight="900">0%</text>
+            </svg>
+            <div style="font-size:22px; font-weight:800; color:#E2E8F0; margin-top:10px;">수업 일수 2/3 이상 출석</div>
+          </div>
+
+          <!-- Center Unlock Badge -->
+          <div style="display:flex; flex-direction:column; align-items:center; text-align:center;" id="s6_unlock">
+            <div style="width:148px; height:148px; border-radius:42px; background:linear-gradient(135deg, #00C471, #3182F6); display:flex; align-items:center; justify-content:center; box-shadow:0 0 50px rgba(0,196,113,0.45); margin-bottom:18px;">
+              <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+                <path id="s6_chk" d="M18 38 L31 50 L54 22" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="64" stroke-dashoffset="64" />
+              </svg>
+            </div>
+            <div style="font-size:28px; font-weight:900; color:#34D399;">학점 취득 (Pass)</div>
+            <div style="font-size:18px; color:#94A3B8; margin-top:6px;">두 기준 동시 충족</div>
+          </div>
+
+          <!-- Right Gauge: 학업성취율 40% -->
+          <div class="card-dark" style="padding:38px; display:flex; flex-direction:column; align-items:center;">
+            <svg width="260" height="260" viewBox="0 0 260 260">
+              <circle cx="130" cy="130" r="106" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="22" />
+              <circle id="s6_ring2" cx="130" cy="130" r="106" fill="none" stroke="#00C471" stroke-width="22" stroke-linecap="round"
+                stroke-dasharray="666" stroke-dashoffset="666" transform="rotate(-90 130 130)" />
+              <text x="130" y="122" text-anchor="middle" fill="#6EE7B7" font-size="22" font-weight="800">학업성취율</text>
+              <text id="s6_val2" x="130" y="168" text-anchor="middle" fill="#FFFFFF" font-size="52" font-weight="900">0%</text>
+            </svg>
+            <div style="font-size:22px; font-weight:800; color:#E2E8F0; margin-top:10px;">과목 성취율 40% 이상</div>
+          </div>
+        </div>
+
+        <div id="s6_banner" style="padding:26px 36px; border-radius:24px; background:linear-gradient(90deg, rgba(245,158,11,0.22), rgba(49,130,246,0.22)); border:2px solid rgba(251,191,36,0.45); display:flex; align-items:center; justify-content:space-between;">
+          <div style="display:flex; align-items:center; gap:18px;">
+            <span style="padding:8px 18px; border-radius:999px; background:#F59E0B; color:#191F28; font-size:19px; font-weight:900;">★ 총론 Ⅲ-2-카</span>
+            <span style="font-size:25px; font-weight:800; color:#FFFFFF;">미도달(I) 예상·발생 시 → 학기 중 <strong>예방 지도</strong> + 학기 말 <strong>보충 지도</strong>로 학점 보장</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 7: 4-STEP TEACHER WORKFLOW (56.5 - 63.0s) ================= -->
+      <section class="scene scene-light" id="s7">
+        <div class="eyebrow eyebrow-light" id="s7_badge">STEP 06 · 교사 · 담당자 실무 체크리스트</div>
+        <h2 id="s7_title" style="font-size:66px; font-weight:900; letter-spacing:-0.03em; line-height:1.18; margin-bottom:54px;">
+          현장 적용은 딱 <span style="color:#3182F6;">4단계</span>로 완성됩니다
+        </h2>
+
+        <div style="position:relative;">
+          <!-- Horizontal connector bar -->
+          <div style="position:absolute; top:52px; left:120px; right:120px; height:8px; background:#E5E8EB; border-radius:4px; z-index:1;">
+            <div id="s7_line" style="height:100%; width:0%; background:linear-gradient(90deg, #3182F6, #00C471); border-radius:4px;"></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:26px; position:relative; z-index:2;">
+            <div class="card-light" id="s7_k1" style="padding:34px 28px; text-align:center;">
+              <div style="width:76px; height:76px; border-radius:24px; background:#3182F6; color:#FFF; margin:0 auto 24px; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900;">01</div>
+              <div style="font-size:25px; font-weight:900; margin-bottom:12px;">교육과정 위원회</div>
+              <p style="font-size:19px; color:#4E5968; line-height:1.5;">산업계 전문가 참여 및 학과 인력 양성 유형 도출</p>
+            </div>
+
+            <div class="card-light" id="s7_k2" style="padding:34px 28px; text-align:center;">
+              <div style="width:76px; height:76px; border-radius:24px; background:#0EA5E9; color:#FFF; margin:0 auto 24px; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900;">02</div>
+              <div style="font-size:25px; font-weight:900; margin-bottom:12px;">64·80+·30 검증</div>
+              <p style="font-size:19px; color:#4E5968; line-height:1.5;">한국사 감축 불가 및 6개 보통교과 세부 기준 확인</p>
+            </div>
+
+            <div class="card-light" id="s7_k3" style="padding:34px 28px; text-align:center;">
+              <div style="width:76px; height:76px; border-radius:24px; background:#6366F1; color:#FFF; margin:0 auto 24px; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900;">03</div>
+              <div style="font-size:25px; font-weight:900; margin-bottom:12px;">NCS · 안전 · 보장</div>
+              <p style="font-size:19px; color:#4E5968; line-height:1.5;">능력단위 평가, 산업안전 교육, 최소 성취 보장지도</p>
+            </div>
+
+            <div class="card-light" id="s7_k4" style="padding:34px 28px; text-align:center; border:2px solid #00C471;">
+              <div style="width:76px; height:76px; border-radius:24px; background:#00C471; color:#FFF; margin:0 auto 24px; display:flex; align-items:center; justify-content:center;">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                  <path id="s7_done_chk" d="M10 21 L17 28 L30 13" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="36" stroke-dashoffset="36" />
+                </svg>
+              </div>
+              <div style="font-size:25px; font-weight:900; color:#00874E; margin-bottom:12px;">192학점 완성!</div>
+              <p style="font-size:19px; color:#4E5968; line-height:1.5;">웹 설계 스튜디오에서 엑셀·PDF로 즉시 출력</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 8: CLEAN OUTRO CTA (63.0 - 68.0s) ================= -->
+      <section class="scene scene-dark" id="s8" style="align-items:center; text-align:center;">
+        <div style="position:absolute; width:720px; height:720px; border-radius:50%; background:radial-gradient(circle, rgba(49,130,246,0.34), transparent 68%); top:50%; left:50%; transform:translate(-50%,-50%);"></div>
+
+        <div style="position:relative; z-index:5; display:flex; flex-direction:column; align-items:center;">
+          <div id="s8_logo" style="width:112px; height:112px; border-radius:32px; background:linear-gradient(135deg, #3182F6, #00C471); display:flex; align-items:center; justify-content:center; box-shadow:0 18px 50px rgba(49,130,246,0.45); margin-bottom:32px;">
+            <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+
+          <div id="s8_title" style="font-size:74px; font-weight:900; letter-spacing:-0.035em; line-height:1.18; margin-bottom:20px;">
+            마이스터 교육과정 랩
+          </div>
+          <p id="s8_sub" style="font-size:28px; color:#B8C7DC; font-weight:500; margin-bottom:42px;">
+            지금 바로 3개년 192학점 설계 스튜디오와 PDF 안내서를 활용해 보세요
+          </p>
+          <div id="s8_url" style="padding:18px 42px; border-radius:999px; background:rgba(255,255,255,0.1); border:1.5px solid rgba(96,165,250,0.45); font-size:26px; font-weight:800; color:#93C5FD; letter-spacing:0.01em;">
+            pandabin3-code.github.io/meister-curriculum
+          </div>
+        </div>
+      </section>
+
+      <div class="watermark" id="wm">마이스터 교육과정 랩 · 교사·담당자 브리핑</div>
+      <div id="fadeOverlay"></div>
+    </div>
+
+    <script>
+      const TOTAL = 68.0;
+      const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+      const prog = (t, s, d) => clamp((t - s) / d, 0, 1);
+      const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const easeBack = (x) => {
+        const c1 = 1.70158, c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      };
+
+      const el = (id) => document.getElementById(id);
+      const ctx = el('fxCanvas').getContext('2d');
+
+      function animIn(node, p, dy = 38, scaleFrom = 1) {
+        const e = easeOut(p);
+        node.style.opacity = e;
+        const sc = scaleFrom + (1 - scaleFrom) * easeBack(p);
+        node.style.transform = `translateY(${(1 - e) * dy}px) scale(${sc})`;
+      }
+
+      // Deterministic celebration particles & shockwaves on key increase/emphasis cues
+      function drawBurst(t, triggerTime, cx, cy, color, count = 28, maxR = 260) {
+        const dt = t - triggerTime;
+        if (dt < 0 || dt > 1.35) return;
+        const p = dt / 1.35;
+        const ep = easeOut(p);
+
+        // Expanding shockwave ring
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 24 + ep * maxR * 0.85, 0, Math.PI * 2);
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = (1 - p) * 0.55;
+        ctx.lineWidth = Math.max(1, 8 * (1 - p));
+        ctx.stroke();
+
+        // Deterministic micro-particles
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2 + (i % 3) * 0.17;
+          const speed = 0.55 + ((i * 37) % 100) / 140;
+          const r = ep * maxR * speed;
+          const px = cx + Math.cos(ang) * r;
+          const py = cy + Math.sin(ang) * r - ep * 28;
+          const sz = (4 + (i % 5) * 2.2) * (1 - p * 0.7);
+          ctx.globalAlpha = Math.max(0, (1 - p) * 0.9);
+          ctx.fillStyle = i % 3 === 0 ? '#FFFFFF' : color;
+          ctx.beginPath();
+          ctx.arc(px, py, sz, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      const SCENES = [
+        { id: 's1', start: 0.0, end: 6.5, dark: true },
+        { id: 's2', start: 6.5, end: 16.5, dark: false },
+        { id: 's3', start: 16.5, end: 27.5, dark: false },
+        { id: 's4', start: 27.5, end: 38.0, dark: true },
+        { id: 's5', start: 38.0, end: 48.0, dark: false },
+        { id: 's6', start: 48.0, end: 56.5, dark: true },
+        { id: 's7', start: 56.5, end: 63.0, dark: false },
+        { id: 's8', start: 63.0, end: 68.0, dark: true },
+      ];
+
+      window.renderAt = function (t) {
+        el('topBar').style.width = `${clamp(t / TOTAL) * 100}%`;
+        ctx.clearRect(0, 0, 1920, 1080);
+
+        let isDarkActive = true;
+        for (const sc of SCENES) {
+          const node = el(sc.id);
+          const fade = 0.42;
+          if (t >= sc.start - fade && t <= sc.end + fade) {
+            node.style.visibility = 'visible';
+            let op = 1;
+            let scScale = 1;
+            if (t < sc.start + fade && sc.start > 0) {
+              const p = prog(t, sc.start - fade * 0.3, fade * 1.3);
+              op = easeOut(p);
+              scScale = 0.97 + 0.03 * op;
+            }
+            if (t > sc.end - fade && sc.end < TOTAL) {
+              const p = prog(t, sc.end - fade, fade);
+              op = 1 - easeInOut(p);
+              scScale = 1 + 0.025 * p;
+            }
+            node.style.opacity = clamp(op);
+            node.style.transform = `scale(${scScale})`;
+            if (t >= sc.start && t < sc.end) isDarkActive = sc.dark;
+          } else {
+            node.style.visibility = 'hidden';
+            node.style.opacity = 0;
+          }
+        }
+
+        el('wm').style.color = isDarkActive ? 'rgba(255,255,255,0.45)' : 'rgba(25,31,40,0.42)';
+
+        // ---- SCENE 1 (0.0 - 6.5s) ----
+        if (t < 7.0) {
+          el('s1_orb1').style.transform = `translate(${Math.sin(t * 0.8) * 26}px, ${Math.cos(t * 0.7) * 22}px)`;
+          el('s1_orb2').style.transform = `translate(${Math.cos(t * 0.9) * 24}px, ${Math.sin(t * 0.6) * 20}px)`;
+          animIn(el('s1_badge'), prog(t, 0.25, 0.65), 24);
+          animIn(el('s1_title'), prog(t, 0.55, 0.85), 42);
+          animIn(el('s1_sub'), prog(t, 1.05, 0.75), 28);
+          animIn(el('s1_pills'), prog(t, 1.45, 0.8), 32, 0.94);
+          drawBurst(t, 0.35, 360, 260, '#60A5FA', 18, 190);
+        }
+
+        // ---- SCENE 2 (6.5 - 16.5s): DECREASE MOTIONS ----
+        if (t >= 6.0 && t <= 17.0) {
+          animIn(el('s2_badge'), prog(t, 6.6, 0.55), 20);
+          animIn(el('s2_title'), prog(t, 6.85, 0.65), 32);
+          animIn(el('s2_sub'), prog(t, 7.1, 0.6), 22);
+          animIn(el('s2_c1'), prog(t, 7.35, 0.7), 36, 0.94);
+          animIn(el('s2_c2'), prog(t, 10.6, 0.7), 36, 0.94);
+          animIn(el('s2_c3'), prog(t, 13.0, 0.7), 36, 0.94);
+
+          // Card 1: 204 -> 192 shrink at 8.2s
+          const p1 = easeInOut(prog(t, 8.2, 1.05));
+          el('s2_num1').textContent = Math.round(204 - 12 * p1);
+          el('s2_bar1').style.width = `${100 - 16 * p1}%`;
+          el('s2_strike1').style.width = `${easeOut(prog(t, 8.1, 0.55)) * 100}%`;
+          const pd1 = prog(t, 8.35, 0.55);
+          el('s2_d1').style.opacity = easeOut(pd1);
+          el('s2_d1').style.transform = `translateY(${(1 - easeBack(pd1)) * -26}px) scale(${0.8 + 0.2 * easeBack(pd1)})`;
+
+          // Card 2: 17 -> 16 shrink at 11.4s
+          const p2 = easeInOut(prog(t, 11.4, 0.85));
+          el('s2_num2').textContent = Math.round(17 - 1 * p2);
+          el('s2_bar2').style.width = `${100 - 14 * p2}%`;
+          const pd2 = prog(t, 11.55, 0.55);
+          el('s2_d2').style.opacity = easeOut(pd2);
+          el('s2_d2').style.transform = `translateY(${(1 - easeBack(pd2)) * -24}px)`;
+
+          // Card 3: 24 -> 18 shrink at 13.8s
+          const p3 = easeInOut(prog(t, 13.8, 0.95));
+          el('s2_num3').textContent = Math.round(24 - 6 * p3);
+          el('s2_bar3').style.width = `${100 - 25 * p3}%`;
+          const pd3 = prog(t, 13.95, 0.55);
+          el('s2_d3').style.opacity = easeOut(pd3);
+          el('s2_d3').style.transform = `translateY(${(1 - easeBack(pd3)) * -24}px)`;
+        }
+
+        // ---- SCENE 3 (16.5 - 27.5s): GENERAL vs MEISTER RACE ----
+        if (t >= 16.0 && t <= 28.0) {
+          animIn(el('s3_badge'), prog(t, 16.6, 0.55), 20);
+          animIn(el('s3_title'), prog(t, 16.85, 0.65), 32);
+          animIn(el('s3_sub'), prog(t, 17.15, 0.6), 20);
+          animIn(el('s3_left'), prog(t, 17.6, 0.7), 34, 0.95);
+          animIn(el('s3_right'), prog(t, 20.8, 0.7), 34, 0.95);
+          animIn(el('s3_footer'), prog(t, 24.8, 0.65), 28);
+
+          // Left: 84 -> 64 DECREASE at 19.0s
+          const pDown = easeInOut(prog(t, 19.0, 1.15));
+          const curCommon = Math.round(84 - 20 * pDown);
+          el('s3_num_common').textContent = `${curCommon}학점`;
+          el('s3_bar_common').style.width = `${curCommon}%`;
+          el('s3_bar_common').textContent = curCommon;
+          const pdd = prog(t, 19.2, 0.55);
+          el('s3_d_down').style.opacity = easeOut(pdd);
+          el('s3_d_down').style.transform = `translateY(${(1 - easeBack(pdd)) * -26}px)`;
+
+          // Right: 0 -> 80+ ROCKET INCREASE at 22.0s!
+          const pUp = easeBack(prog(t, 22.0, 1.25));
+          const curSpec = Math.round(80 * clamp(prog(t, 22.0, 1.15)));
+          el('s3_num_spec').textContent = `${curSpec}학점+`;
+          el('s3_bar_spec').style.width = `${Math.max(8, 86 * clamp(pUp, 0, 1.05))}%`;
+          el('s3_bar_spec').textContent = `${curSpec}+`;
+          const pdu = prog(t, 22.25, 0.6);
+          el('s3_d_up').style.opacity = easeOut(pdu);
+          el('s3_d_up').style.transform = `translateY(${(1 - easeBack(pdu)) * 28}px) scale(${0.82 + 0.18 * easeBack(pdu)})`;
+
+          // Emerald celebration burst when 전문교과 hits 80+
+          drawBurst(t, 22.2, 1520, 620, '#00C471', 34, 290);
+        }
+
+        // ---- SCENE 4 (27.5 - 38.0s): 192 STACK & KOREAN HISTORY SPOTLIGHT ----
+        if (t >= 27.0 && t <= 38.5) {
+          animIn(el('s4_badge'), prog(t, 27.6, 0.55), 20);
+          animIn(el('s4_title'), prog(t, 27.85, 0.65), 30);
+          animIn(el('s4_total_box'), prog(t, 28.1, 0.6), 20);
+
+          const pTot = easeOut(prog(t, 28.4, 1.4));
+          el('s4_total_num').innerHTML = `${Math.round(192 * pTot)}<span style="font-size:28px; color:#60A5FA;">학점</span>`;
+
+          el('s4_seg1').style.width = `${33.3 * easeOut(prog(t, 28.3, 0.75))}%`;
+          el('s4_seg2').style.width = `${41.7 * easeOut(prog(t, 28.7, 0.8))}%`;
+          el('s4_seg3').style.width = `${15.6 * easeOut(prog(t, 29.1, 0.7))}%`;
+          el('s4_seg4').style.width = `${9.4 * easeOut(prog(t, 29.4, 0.65))}%`;
+          drawBurst(t, 29.2, 1680, 210, '#3182F6', 24, 210);
+
+          // 6 common chips cascade
+          const chipIds = ['s4_b1', 's4_b_his', 's4_b3', 's4_b4', 's4_b5', 's4_b6'];
+          chipIds.forEach((cid, idx) => {
+            animIn(el(cid), prog(t, 30.8 + idx * 0.25, 0.55), 26, 0.94);
+          });
+
+          // DRAMATIC EMPHASIS SPOTLIGHT at 33.6s on 한국사 6학점 감축 불가!
+          const pSpot = easeOut(prog(t, 33.6, 0.65));
+          if (pSpot > 0) {
+            const pulse = 0.5 + 0.5 * Math.sin((t - 33.6) * 6.5);
+            document.querySelectorAll('.s4_chip').forEach((n) => {
+              n.style.opacity = String(1 - 0.52 * pSpot);
+            });
+            const his = el('s4_b_his');
+            his.style.borderColor = `rgba(251, 191, 36, ${0.4 + 0.6 * pSpot})`;
+            his.style.background = `rgba(245, 158, 11, ${0.14 + 0.1 * pulse})`;
+            his.style.boxShadow = `0 0 ${38 + 26 * pulse}px rgba(245, 158, 11, ${0.45 * pSpot})`;
+            his.style.transform = `scale(${1 + 0.055 * pSpot})`;
+            el('s4_lock_badge').style.opacity = String(pSpot);
+            el('s4_lock_badge').style.transform = `scale(${0.7 + 0.3 * easeBack(prog(t, 33.6, 0.5))})`;
+          }
+          drawBurst(t, 33.6, 960, 620, '#F59E0B', 30, 270);
+          animIn(el('s4_callout'), prog(t, 34.4, 0.65), 26);
+        }
+
+        // ---- SCENE 5 (38.0 - 48.0s): 6 STATUTORY PRIVILEGES ----
+        if (t >= 37.5 && t <= 48.5) {
+          animIn(el('s5_badge'), prog(t, 38.1, 0.55), 20);
+          animIn(el('s5_title'), prog(t, 38.35, 0.65), 30);
+          for (let i = 1; i <= 6; i++) {
+            animIn(el(`s5_p${i}`), prog(t, 39.15 + (i - 1) * 0.95, 0.65), 34, 0.91);
+          }
+        }
+
+        // ---- SCENE 6 (48.0 - 56.5s): DUAL GAUGES & UNLOCK ----
+        if (t >= 47.5 && t <= 57.0) {
+          animIn(el('s6_badge'), prog(t, 48.1, 0.55), 20);
+          animIn(el('s6_title'), prog(t, 48.35, 0.65), 30);
+
+          const g1 = easeOut(prog(t, 49.0, 2.1));
+          const g2 = easeOut(prog(t, 49.4, 2.0));
+          const circ = 666;
+          el('s6_ring1').style.strokeDashoffset = circ * (1 - 0.67 * g1);
+          el('s6_val1').textContent = `${Math.round(67 * g1)}%`;
+          el('s6_ring2').style.strokeDashoffset = circ * (1 - 0.40 * g2);
+          el('s6_val2').textContent = `${Math.round(40 * g2)}%`;
+
+          const pUnl = prog(t, 51.5, 0.65);
+          animIn(el('s6_unlock'), pUnl, 24, 0.8);
+          el('s6_chk').style.strokeDashoffset = 64 * (1 - easeOut(prog(t, 51.7, 0.55)));
+          drawBurst(t, 51.6, 960, 520, '#00C471', 36, 300);
+
+          animIn(el('s6_banner'), prog(t, 53.6, 0.65), 32);
+          drawBurst(t, 53.7, 360, 880, '#F59E0B', 18, 160);
+        }
+
+        // ---- SCENE 7 (56.5 - 63.0s): 4-STEP WORKFLOW ----
+        if (t >= 56.0 && t <= 63.5) {
+          animIn(el('s7_badge'), prog(t, 56.6, 0.55), 20);
+          animIn(el('s7_title'), prog(t, 56.85, 0.65), 30);
+          el('s7_line').style.width = `${easeInOut(prog(t, 57.6, 3.1)) * 100}%`;
+          for (let i = 1; i <= 4; i++) {
+            animIn(el(`s7_k${i}`), prog(t, 57.55 + (i - 1) * 0.95, 0.65), 36, 0.9);
+          }
+          el('s7_done_chk').style.strokeDashoffset = 36 * (1 - easeOut(prog(t, 60.7, 0.55)));
+          drawBurst(t, 60.6, 1570, 520, '#00C471', 26, 220);
+        }
+
+        // ---- SCENE 8 (63.0 - 68.0s): OUTRO ----
+        if (t >= 62.5) {
+          animIn(el('s8_logo'), prog(t, 63.3, 0.75), 26, 0.78);
+          animIn(el('s8_title'), prog(t, 63.75, 0.75), 28);
+          animIn(el('s8_sub'), prog(t, 64.1, 0.7), 22);
+          animIn(el('s8_url'), prog(t, 64.45, 0.7), 20, 0.94);
+          drawBurst(t, 64.0, 960, 390, '#60A5FA', 28, 250);
+        }
+
+        // Smooth fade in (0~0.5s) and cinematic fade out (66.9~68.0s)
+        let fadeOp = 0;
+        if (t < 0.45) fadeOp = 1 - easeOut(t / 0.45);
+        else if (t > 66.85) fadeOp = easeInOut((t - 66.85) / 1.15);
+        el('fadeOverlay').style.opacity = clamp(fadeOp);
+      };
+
+      // Render t=0 immediately
+      window.renderAt(0);
+    </script>
+  </body>
+</html>

@@ -23,6 +23,9 @@ export default function Navbar({ roleMode }) {
         </a>
 
         <nav className="hidden lg:flex items-center gap-1 text-[14px] font-medium text-[#4E5968] whitespace-nowrap">
+          <a href="#video" className="px-3 py-2 rounded-xl hover:bg-[#F2F4F6] hover:text-[#191F28] transition-colors">
+            모션 영상
+          </a>
           <a href="#overview" className="px-3 py-2 rounded-xl hover:bg-[#F2F4F6] hover:text-[#191F28] transition-colors">
             총론 핵심
           </a>
