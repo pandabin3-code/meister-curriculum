@@ -16,7 +16,7 @@
 | **비디오 코덱** | H.264 (`libx264`, High Profile, `yuv420p`, CRF 18) | Windows/Mac/iOS/Android/브라우저 100% 호환 |
 | **오디오 코덱** | AAC Stereo `48 kHz` / `192 kbps` | 통합 라우드니스 약 `-14 LUFS`, True Peak `≤ -1.0 dB` |
 | **서체 체계** | `Pretendard Variable` (한글 `keep-all`, 숫자 `tabular-nums`) | 헤드라인 ExtraBold(800–900) / 본문 Medium(500–600) |
-| **안전 여백 (Safe Area)** | 상하 `72px`, 좌우 `96px` 이상 유지 | 플레이어 컨트롤바·프로젝터 오버스캔 보호 |
+| **안전 여백 (Safe Area)** | 상단 `44px`, 좌우 `72px`, 하단 `62px` (화면 세로 약 `85%` 채움) | 강당·프로젝터 가독성 극대화 및 하단 플레이어 바 보호 |
 
 ### 컬러 시스템 (라이트 & 다크 하이브리드)
 - **Light Canvas**: `#FFFFFF` → `#F4F7FB` 미세 그라데이션 / 카드 `#FFFFFF` + `#E5E8EB` 경계선 / Ink `#191F28`

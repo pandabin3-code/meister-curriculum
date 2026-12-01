@@ -12,10 +12,10 @@ TOTAL_FRAMES = int(FPS * DURATION)  # 2040 frames
 BASE_DIR = Path(__file__).resolve().parent
 PROJ_DIR = BASE_DIR.parent
 HTML_PATH = BASE_DIR / "teacher_motion_scene.html"
-AUDIO_PATH = BASE_DIR / "teacher_audio_68s.wav"
+AUDIO_PATH = BASE_DIR / "teacher_audio_68s_narrated_male.wav"
 FFMPEG_BIN = PROJ_DIR / "node_modules" / "ffmpeg-static" / "ffmpeg.exe"
-OUT_VIDEO_LOCAL = BASE_DIR / "teacher_curriculum_motion_2022.mp4"
-OUT_VIDEO_PUBLIC = PROJ_DIR / "public" / "videos" / "teacher-curriculum-motion-2022.mp4"
+OUT_VIDEO_LOCAL = BASE_DIR / "teacher_curriculum_motion_2022_narrated_male_v2.mp4"
+OUT_VIDEO_PUBLIC = PROJ_DIR / "public" / "videos" / "teacher-curriculum-motion-2022-narrated-male.mp4"
 POSTER_PUBLIC = PROJ_DIR / "public" / "videos" / "teacher-curriculum-poster.jpg"
 FFMPEG_LOG = BASE_DIR / "ffmpeg_render.log"
 
