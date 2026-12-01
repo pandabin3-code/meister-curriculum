@@ -16,6 +16,14 @@ import {
   Film,
 } from 'lucide-react';
 import { ROLE_MODES } from '../data/curriculumData';
+import SpotlightCard from './ui/SpotlightCard';
+import { AnimatedMetricValue } from './ui/NumberTicker';
+
+const KPI_SPOTLIGHTS = [
+  { spot: 'rgba(49, 130, 246, 0.14)', border: 'rgba(49, 130, 246, 0.42)' },
+  { spot: 'rgba(0, 196, 113, 0.14)', border: 'rgba(0, 196, 113, 0.42)' },
+  { spot: 'rgba(99, 102, 241, 0.14)', border: 'rgba(99, 102, 241, 0.42)' },
+];
 
 const ROLE_ICONS = {
   teacher: Briefcase,
@@ -273,23 +281,31 @@ export default function HeroSection({ roleMode, setRoleMode, onNotify }) {
           </div>
         </motion.div>
 
-        {/* 3 Toss KPI Highlight Cards */}
+        {/* 3 Toss KPI Highlight Cards with React Bits Spotlight & Magic UI NumberTicker */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 text-left">
-          {active.highlights.map((item, idx) => (
-            <motion.div
-              key={`${roleMode}-${idx}`}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.06, duration: 0.35 }}
-              className="toss-card toss-card-hover p-6"
-            >
-              <div className="text-[13px] font-semibold text-[#6B7684] mb-1.5">{item.label}</div>
-              <div className="text-[28px] font-extrabold tracking-tight text-[#191F28] tabular-nums mb-1.5">
-                {item.value}
-              </div>
-              <div className="text-[14px] text-[#4E5968] leading-snug">{item.desc}</div>
-            </motion.div>
-          ))}
+          {active.highlights.map((item, idx) => {
+            const glow = KPI_SPOTLIGHTS[idx % KPI_SPOTLIGHTS.length];
+            return (
+              <motion.div
+                key={`${roleMode}-${idx}`}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.06, duration: 0.35 }}
+              >
+                <SpotlightCard
+                  spotlightColor={glow.spot}
+                  borderColor={glow.border}
+                  className="toss-card toss-card-hover p-6 h-full"
+                >
+                  <div className="text-[13px] font-semibold text-[#6B7684] mb-1.5">{item.label}</div>
+                  <div className="text-[28px] font-extrabold tracking-tight text-[#191F28] tabular-nums mb-1.5">
+                    <AnimatedMetricValue text={item.value} />
+                  </div>
+                  <div className="text-[14px] text-[#4E5968] leading-snug">{item.desc}</div>
+                </SpotlightCard>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Role-specific Tip Callout */}

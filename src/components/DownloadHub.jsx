@@ -8,6 +8,7 @@ import {
   ExternalLink,
   CheckCircle2,
 } from 'lucide-react';
+import SpotlightCard from './ui/SpotlightCard';
 
 export default function DownloadHub({ onNotify }) {
   return (
@@ -28,9 +29,14 @@ export default function DownloadHub({ onNotify }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Primary Featured Card: Meister HS Curriculum Guide PDF */}
-          <div className="lg:col-span-7 toss-card p-7 sm:p-8 flex flex-col justify-between bg-white border-[#3182F6]/20 relative overflow-hidden">
-            <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#3182F6]/[0.06] pointer-events-none" />
-            <div>
+          <SpotlightCard
+            spotlightColor="rgba(49, 130, 246, 0.13)"
+            borderColor="rgba(49, 130, 246, 0.42)"
+            className="lg:col-span-7 toss-card toss-card-hover p-7 sm:p-8 bg-white border-[#3182F6]/20"
+          >
+            <div className="h-full flex flex-col justify-between relative">
+              <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#3182F6]/[0.06] pointer-events-none" />
+              <div>
               <div className="flex items-center justify-between gap-3 mb-5">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F3FF] text-[#1B64DA] text-[12px] font-bold">
                   <FileText className="w-3.5 h-3.5" />
@@ -85,7 +91,8 @@ export default function DownloadHub({ onNotify }) {
                 <span>브라우저로 미리보기</span>
               </a>
             </div>
-          </div>
+            </div>
+          </SpotlightCard>
 
           {/* Right Column: Motion Presentation HTML + CSV Template */}
           <div className="lg:col-span-5 flex flex-col gap-5">
@@ -128,29 +135,35 @@ export default function DownloadHub({ onNotify }) {
             </div>
 
             {/* Excel CSV Standard Template */}
-            <div className="toss-card p-6 bg-white flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F9F0] text-[#00874E] text-[12px] font-bold mb-3">
-                  <FileSpreadsheet className="w-3.5 h-3.5" />
-                  실무 시트 · Excel / CSV
+            <SpotlightCard
+              spotlightColor="rgba(0, 196, 113, 0.12)"
+              borderColor="rgba(0, 196, 113, 0.40)"
+              className="toss-card toss-card-hover p-6 bg-white"
+            >
+              <div className="h-full flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F9F0] text-[#00874E] text-[12px] font-bold mb-3">
+                    <FileSpreadsheet className="w-3.5 h-3.5" />
+                    실무 시트 · Excel / CSV
+                  </div>
+                  <h3 className="text-[18px] font-extrabold text-[#191F28] mb-1.5">
+                    3개년 교육과정 편제표 표준 템플릿
+                  </h3>
+                  <p className="text-[13.5px] text-[#4E5968] leading-relaxed mb-4">
+                    AI·SW, 반도체·전자, 스마트기계·로봇 3개 학과의 192학점 표준 편제표가 담긴 엑셀 호환 템플릿입니다.
+                  </p>
                 </div>
-                <h3 className="text-[18px] font-extrabold text-[#191F28] mb-1.5">
-                  3개년 교육과정 편제표 표준 템플릿
-                </h3>
-                <p className="text-[13.5px] text-[#4E5968] leading-relaxed mb-4">
-                  AI·SW, 반도체·전자, 스마트기계·로봇 3개 학과의 192학점 표준 편제표가 담긴 엑셀 호환 템플릿입니다.
-                </p>
+                <a
+                  href="./downloads/meister-curriculum-template-2022.csv"
+                  download="마이스터고_3개년_교육과정_편제표_표준템플릿.csv"
+                  onClick={() => onNotify?.('3개년 교육과정 편제표 표준 CSV 템플릿을 다운로드합니다.')}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-[14px] toss-btn-secondary w-full"
+                >
+                  <Download className="w-4 h-4 text-[#00A862]" />
+                  <span>표준 편제표 템플릿(.csv) 다운로드</span>
+                </a>
               </div>
-              <a
-                href="./downloads/meister-curriculum-template-2022.csv"
-                download="마이스터고_3개년_교육과정_편제표_표준템플릿.csv"
-                onClick={() => onNotify?.('3개년 교육과정 편제표 표준 CSV 템플릿을 다운로드합니다.')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-[14px] toss-btn-secondary w-full"
-              >
-                <Download className="w-4 h-4 text-[#00A862]" />
-                <span>표준 편제표 템플릿(.csv) 다운로드</span>
-              </a>
-            </div>
+            </SpotlightCard>
           </div>
         </div>
       </div>

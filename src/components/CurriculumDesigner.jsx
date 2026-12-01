@@ -16,6 +16,8 @@ import {
   Building,
 } from 'lucide-react';
 import { DEPARTMENT_PRESETS, SUBJECT_CATALOG } from '../data/curriculumData';
+import SpotlightCard from './ui/SpotlightCard';
+import NumberTicker from './ui/NumberTicker';
 
 const TERM_LABELS = ['1학년 1학기', '1학년 2학기', '2학년 1학기', '2학년 2학기', '3학년 1학기', '3학년 2학기'];
 
@@ -400,7 +402,7 @@ export default function CurriculumDesigner({ onNotify }) {
                   stats.grandTotal >= 192 ? 'text-[#3182F6]' : 'text-[#F04452]'
                 }`}
               >
-                {stats.grandTotal}
+                <NumberTicker value={stats.grandTotal} durationStiffness={240} damping={28} />
               </span>
               <span className="text-[14px] font-bold text-[#6B7684]">/ 192학점</span>
             </div>
@@ -409,8 +411,10 @@ export default function CurriculumDesigner({ onNotify }) {
           {/* Primary 5 checks */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-4">
             {stats.checks.map((c) => (
-              <div
+              <SpotlightCard
                 key={c.key}
+                spotlightColor={c.pass ? 'rgba(0, 196, 113, 0.12)' : 'rgba(240, 68, 82, 0.14)'}
+                borderColor={c.pass ? 'rgba(0, 196, 113, 0.36)' : 'rgba(240, 68, 82, 0.42)'}
                 className={`p-3.5 rounded-2xl border ${
                   c.pass
                     ? 'bg-[#F9FAFB] border-[#E5E8EB]'
@@ -426,10 +430,10 @@ export default function CurriculumDesigner({ onNotify }) {
                   )}
                 </div>
                 <div className="text-[19px] font-extrabold tabular-nums text-[#191F28]">
-                  {c.current}
+                  <NumberTicker value={c.current} durationStiffness={240} damping={28} />
                   <span className="text-[12px] font-medium text-[#8B95A1] ml-0.5">/{c.target}</span>
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
 
@@ -460,29 +464,32 @@ export default function CurriculumDesigner({ onNotify }) {
             const balanced = termGrand >= 28 && termGrand <= 35;
 
             return (
-              <div
+              <SpotlightCard
                 key={TERM_LABELS[termIdx]}
-                className="toss-card p-5 flex flex-col justify-between print-break-inside-avoid"
+                spotlightColor="rgba(49, 130, 246, 0.08)"
+                borderColor="rgba(49, 130, 246, 0.28)"
+                className="toss-card p-5 print-break-inside-avoid"
               >
-                <div>
-                  {/* Term Header */}
-                  <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-[#F2F4F6]">
-                    <div>
-                      <span className="text-[16px] font-extrabold text-[#191F28]">{TERM_LABELS[termIdx]}</span>
-                      <div className="text-[11.5px] text-[#8B95A1] mt-0.5">
-                        교과 {subTotal} + 창체 {creative}
+                <div className="h-full flex flex-col justify-between">
+                  <div>
+                    {/* Term Header */}
+                    <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-[#F2F4F6]">
+                      <div>
+                        <span className="text-[16px] font-extrabold text-[#191F28]">{TERM_LABELS[termIdx]}</span>
+                        <div className="text-[11.5px] text-[#8B95A1] mt-0.5">
+                          교과 {subTotal} + 창체 {creative}
+                        </div>
                       </div>
+                      <span
+                        className={`px-3 py-1 rounded-full text-[13px] font-extrabold tabular-nums ${
+                          balanced
+                            ? 'bg-[#E8F3FF] text-[#1B64DA]'
+                            : 'bg-[#FEF3C7] text-[#B45309]'
+                        }`}
+                      >
+                        <NumberTicker value={termGrand} suffix="학점" durationStiffness={240} damping={28} />
+                      </span>
                     </div>
-                    <span
-                      className={`px-3 py-1 rounded-full text-[13px] font-extrabold tabular-nums ${
-                        balanced
-                          ? 'bg-[#E8F3FF] text-[#1B64DA]'
-                          : 'bg-[#FEF3C7] text-[#B45309]'
-                      }`}
-                    >
-                      {termGrand}학점
-                    </span>
-                  </div>
 
                   {/* Subject Rows */}
                   <div className="space-y-2 mb-4">
@@ -580,7 +587,8 @@ export default function CurriculumDesigner({ onNotify }) {
                     <span>과목 추가 (2022 고시 · 산학 신설)</span>
                   </button>
                 </div>
-              </div>
+                </div>
+              </SpotlightCard>
             );
           })}
         </div>

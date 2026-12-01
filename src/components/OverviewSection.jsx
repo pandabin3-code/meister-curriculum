@@ -15,6 +15,8 @@ import {
   MEISTER_PRIVILEGES,
   ROLE_MODES,
 } from '../data/curriculumData';
+import SpotlightCard from './ui/SpotlightCard';
+import { AnimatedMetricValue } from './ui/NumberTicker';
 
 export default function OverviewSection({ roleMode }) {
   const [compareKey, setCompareKey] = useState('schoolType');
@@ -61,14 +63,21 @@ export default function OverviewSection({ roleMode }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {activeCompare.rows.map((row) => (
-              <div key={row.metric} className="toss-card p-6">
+              <SpotlightCard
+                key={row.metric}
+                spotlightColor="rgba(49, 130, 246, 0.11)"
+                borderColor="rgba(49, 130, 246, 0.36)"
+                className="toss-card toss-card-hover p-6"
+              >
                 <div className="text-[16px] font-bold text-[#191F28] mb-5">{row.metric}</div>
 
                 {/* Left bar */}
                 <div className="mb-4">
                   <div className="flex items-center justify-between text-[13px] mb-1.5">
                     <span className="font-semibold text-[#6B7684]">{row.leftLabel}</span>
-                    <span className="font-bold text-[#4E5968] tabular-nums">{row.leftDisplay}</span>
+                    <span className="font-bold text-[#4E5968] tabular-nums">
+                      <AnimatedMetricValue key={`${compareKey}-Lnum-${row.metric}`} text={row.leftDisplay} />
+                    </span>
                   </div>
                   <div className="h-3 rounded-full bg-[#F2F4F6] overflow-hidden">
                     <motion.div
@@ -87,7 +96,9 @@ export default function OverviewSection({ roleMode }) {
                 <div>
                   <div className="flex items-center justify-between text-[13px] mb-1.5">
                     <span className="font-bold text-[#3182F6]">{row.rightLabel}</span>
-                    <span className="font-extrabold text-[#3182F6] tabular-nums">{row.rightDisplay}</span>
+                    <span className="font-extrabold text-[#3182F6] tabular-nums">
+                      <AnimatedMetricValue key={`${compareKey}-Rnum-${row.metric}`} text={row.rightDisplay} />
+                    </span>
                   </div>
                   <div className="h-3 rounded-full bg-[#E8F3FF] overflow-hidden">
                     <motion.div
@@ -101,7 +112,7 @@ export default function OverviewSection({ roleMode }) {
                   </div>
                   <p className="text-[12px] text-[#333D4B] font-medium mt-1">{row.rightNote}</p>
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>
@@ -129,11 +140,14 @@ export default function OverviewSection({ roleMode }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {CORE_COMPETENCIES.map((comp) => (
-              <button
+              <SpotlightCard
+                as="button"
                 key={comp.id}
                 type="button"
                 onClick={() => setSelectedComp(comp)}
-                className="toss-card toss-card-hover p-6 text-left cursor-pointer group"
+                spotlightColor={`${comp.color}1F`}
+                borderColor={`${comp.color}66`}
+                className="toss-card toss-card-hover p-6 text-left cursor-pointer group w-full"
               >
                 <div className="flex items-center justify-between mb-3">
                   <span
@@ -149,7 +163,7 @@ export default function OverviewSection({ roleMode }) {
                 <div className="pt-3 border-t border-[#F2F4F6] text-[12.5px] font-medium text-[#3182F6]">
                   {comp.meisterApply[roleMode]}
                 </div>
-              </button>
+              </SpotlightCard>
             ))}
           </div>
         </div>
@@ -171,29 +185,34 @@ export default function OverviewSection({ roleMode }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {MEISTER_PRIVILEGES.map((priv, idx) => (
-              <button
+              <SpotlightCard
+                as="button"
                 key={priv.id}
                 type="button"
                 onClick={() => setSelectedPriv(priv)}
-                className="toss-card toss-card-hover p-6 text-left cursor-pointer flex flex-col justify-between group"
+                spotlightColor="rgba(0, 196, 113, 0.12)"
+                borderColor="rgba(0, 196, 113, 0.42)"
+                className="toss-card toss-card-hover p-6 text-left cursor-pointer group w-full"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2.5 py-1 rounded-lg bg-[#E8F3FF] text-[#1B64DA] text-[11.5px] font-bold">
-                      {priv.badge}
-                    </span>
-                    <span className="text-[12px] font-semibold text-[#8B95A1]">{priv.code}</span>
+                <div className="h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="px-2.5 py-1 rounded-lg bg-[#E8F3FF] text-[#1B64DA] text-[11.5px] font-bold">
+                        {priv.badge}
+                      </span>
+                      <span className="text-[12px] font-semibold text-[#8B95A1]">{priv.code}</span>
+                    </div>
+                    <div className="text-[17px] font-bold text-[#191F28] mb-2 group-hover:text-[#3182F6] transition-colors">
+                      0{idx + 1}. {priv.title}
+                    </div>
+                    <p className="text-[13.5px] text-[#4E5968] leading-relaxed">{priv.short}</p>
                   </div>
-                  <div className="text-[17px] font-bold text-[#191F28] mb-2 group-hover:text-[#3182F6] transition-colors">
-                    0{idx + 1}. {priv.title}
+                  <div className="mt-4 pt-3 border-t border-[#F2F4F6] flex items-center justify-between text-[12.5px] font-semibold text-[#6B7684] group-hover:text-[#3182F6]">
+                    <span>자세한 근거와 예시 보기</span>
+                    <ChevronRight className="w-4 h-4" />
                   </div>
-                  <p className="text-[13.5px] text-[#4E5968] leading-relaxed">{priv.short}</p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-[#F2F4F6] flex items-center justify-between text-[12.5px] font-semibold text-[#6B7684] group-hover:text-[#3182F6]">
-                  <span>자세한 근거와 예시 보기</span>
-                  <ChevronRight className="w-4 h-4" />
-                </div>
-              </button>
+              </SpotlightCard>
             ))}
           </div>
         </div>

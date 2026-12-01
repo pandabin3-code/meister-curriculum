@@ -10,6 +10,8 @@ import {
   Info,
 } from 'lucide-react';
 import { CREDIT_BLOCKS, SPECIALIZED_17_GROUPS } from '../data/curriculumData';
+import SpotlightCard from './ui/SpotlightCard';
+import NumberTicker from './ui/NumberTicker';
 
 export default function CreditAnalyzer() {
   const [selectedBlockId, setSelectedBlockId] = useState('common');
@@ -57,7 +59,8 @@ export default function CreditAnalyzer() {
             <div>
               <div className="text-[13px] font-semibold text-[#6B7684]">마이스터고 3개년 총 이수 학점</div>
               <div className="text-[32px] font-extrabold text-[#191F28] tabular-nums">
-                192<span className="text-[18px] font-bold text-[#6B7684] ml-1">학점</span>
+                <NumberTicker value={192} />
+                <span className="text-[18px] font-bold text-[#6B7684] ml-1">학점</span>
                 <span className="text-[14px] font-medium text-[#8B95A1] ml-3">1학점 = 50분 × 16회</span>
               </div>
             </div>
@@ -142,7 +145,7 @@ export default function CreditAnalyzer() {
                     className="shrink-0 px-2.5 py-1 rounded-xl text-[13px] font-extrabold tabular-nums"
                     style={{ backgroundColor: activeBlock.softBg, color: activeBlock.color }}
                   >
-                    {sub.credits}학점
+                    <NumberTicker value={sub.credits} suffix="학점" />
                   </span>
                 </div>
               ))}
@@ -153,98 +156,108 @@ export default function CreditAnalyzer() {
         {/* Bottom 2-Col: Credit Attainment Simulator + 17 Specialized Groups Explorer */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left 5 cols: Credit Attainment Simulator */}
-          <div className="lg:col-span-5 toss-card p-6 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#3182F6] mb-2">
-                <Sliders className="w-4 h-4" />
-                고교학점제 이수 기준 시뮬레이터
-              </div>
-              <h3 className="text-[20px] font-extrabold text-[#191F28] mb-1.5">
-                학점 이수(P) vs 미이수(I) 체험
-              </h3>
-              <p className="text-[13.5px] text-[#4E5968] mb-6">
-                출석률과 학업성취율 슬라이더를 움직여 이수 인정 기준을 확인해 보세요.
-              </p>
+          <SpotlightCard
+            spotlightColor={isPass ? 'rgba(0, 196, 113, 0.11)' : 'rgba(240, 68, 82, 0.10)'}
+            borderColor={isPass ? 'rgba(0, 196, 113, 0.36)' : 'rgba(240, 68, 82, 0.35)'}
+            className="lg:col-span-5 toss-card p-6 sm:p-7"
+          >
+            <div className="h-full flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#3182F6] mb-2">
+                  <Sliders className="w-4 h-4" />
+                  고교학점제 이수 기준 시뮬레이터
+                </div>
+                <h3 className="text-[20px] font-extrabold text-[#191F28] mb-1.5">
+                  학점 이수(P) vs 미이수(I) 체험
+                </h3>
+                <p className="text-[13.5px] text-[#4E5968] mb-6">
+                  출석률과 학업성취율 슬라이더를 움직여 이수 인정 기준을 확인해 보세요.
+                </p>
 
-              {/* Slider 1: Attendance */}
-              <div className="mb-5">
-                <div className="flex justify-between text-[14px] font-semibold mb-2">
-                  <span className="text-[#333D4B]">과목 출석률 (기준: 2/3 이상 ≈ 67%)</span>
-                  <span className={`tabular-nums font-bold ${attendancePass ? 'text-[#3182F6]' : 'text-[#F04452]'}`}>
-                    {attendance}%
+                {/* Slider 1: Attendance */}
+                <div className="mb-5">
+                  <div className="flex justify-between text-[14px] font-semibold mb-2">
+                    <span className="text-[#333D4B]">과목 출석률 (기준: 2/3 이상 ≈ 67%)</span>
+                    <span className={`tabular-nums font-bold ${attendancePass ? 'text-[#3182F6]' : 'text-[#F04452]'}`}>
+                      <NumberTicker value={attendance} suffix="%" durationStiffness={280} damping={30} />
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={attendance}
+                    onChange={(e) => setAttendance(Number(e.target.value))}
+                    className="w-full accent-[#3182F6] cursor-pointer"
+                  />
+                  <div className="flex justify-between text-[11px] text-[#8B95A1] mt-1">
+                    <span>0%</span>
+                    <span className="text-[#3182F6] font-semibold">기준선 67% (2/3)</span>
+                    <span>100%</span>
+                  </div>
+                </div>
+
+                {/* Slider 2: Achievement */}
+                <div className="mb-6">
+                  <div className="flex justify-between text-[14px] font-semibold mb-2">
+                    <span className="text-[#333D4B]">학업성취율 (기준: 40% 이상)</span>
+                    <span className={`tabular-nums font-bold ${achievementPass ? 'text-[#00A862]' : 'text-[#F04452]'}`}>
+                      <NumberTicker value={achievement} suffix="%" durationStiffness={280} damping={30} />
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={achievement}
+                    onChange={(e) => setAchievement(Number(e.target.value))}
+                    className="w-full accent-[#00C471] cursor-pointer"
+                  />
+                  <div className="flex justify-between text-[11px] text-[#8B95A1] mt-1">
+                    <span>0%</span>
+                    <span className="text-[#00A862] font-semibold">기준선 40%</span>
+                    <span>100%</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Result Status Card */}
+              <div
+                className={`p-5 rounded-2xl border transition-colors ${
+                  isPass
+                    ? 'bg-[#E6F9F0] border-[#00C471]/30'
+                    : 'bg-[#FFEBEE] border-[#F04452]/30'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 mb-2">
+                  {isPass ? (
+                    <CheckCircle2 className="w-6 h-6 text-[#00A862]" />
+                  ) : (
+                    <AlertTriangle className="w-6 h-6 text-[#F04452]" />
+                  )}
+                  <span className={`text-[17px] font-extrabold ${isPass ? 'text-[#00874E]' : 'text-[#D32F2F]'}`}>
+                    {isPass ? '학점 취득 인정 (이수 · Pass)' : '미이수(I) 위험 · 보장지도 대상'}
                   </span>
                 </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={attendance}
-                  onChange={(e) => setAttendance(Number(e.target.value))}
-                  className="w-full accent-[#3182F6] cursor-pointer"
-                />
-                <div className="flex justify-between text-[11px] text-[#8B95A1] mt-1">
-                  <span>0%</span>
-                  <span className="text-[#3182F6] font-semibold">기준선 67% (2/3)</span>
-                  <span>100%</span>
-                </div>
-              </div>
-
-              {/* Slider 2: Achievement */}
-              <div className="mb-6">
-                <div className="flex justify-between text-[14px] font-semibold mb-2">
-                  <span className="text-[#333D4B]">학업성취율 (기준: 40% 이상)</span>
-                  <span className={`tabular-nums font-bold ${achievementPass ? 'text-[#00A862]' : 'text-[#F04452]'}`}>
-                    {achievement}%
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={achievement}
-                  onChange={(e) => setAchievement(Number(e.target.value))}
-                  className="w-full accent-[#00C471] cursor-pointer"
-                />
-                <div className="flex justify-between text-[11px] text-[#8B95A1] mt-1">
-                  <span>0%</span>
-                  <span className="text-[#00A862] font-semibold">기준선 40%</span>
-                  <span>100%</span>
-                </div>
+                <p className="text-[13px] text-[#333D4B] leading-relaxed">
+                  {isPass
+                    ? '출석률 2/3 이상과 학업성취율 40% 이상을 모두 충족해 해당 과목의 학점을 정상 취득합니다.'
+                    : !attendancePass && !achievementPass
+                    ? '출석률과 학업성취율이 모두 기준 미만입니다. 학교의 최소 성취수준 보장지도(예방·보충 지도)와 출석 관리가 필요합니다.'
+                    : !attendancePass
+                    ? '학업성취율은 충족했으나 출석률(2/3 이상)이 부족합니다. 결석 관리 및 보충 이수 절차를 확인하세요.'
+                    : '출석률은 충족했으나 학업성취율 40% 미만입니다. 총론 Ⅲ-2-카에 따라 학교가 제공하는 최소 성취수준 보장지도(보충 지도)를 이수하면 학점을 취득할 수 있어요.'}
+                </p>
               </div>
             </div>
-
-            {/* Result Status Card */}
-            <div
-              className={`p-5 rounded-2xl border transition-colors ${
-                isPass
-                  ? 'bg-[#E6F9F0] border-[#00C471]/30'
-                  : 'bg-[#FFEBEE] border-[#F04452]/30'
-              }`}
-            >
-              <div className="flex items-center gap-2.5 mb-2">
-                {isPass ? (
-                  <CheckCircle2 className="w-6 h-6 text-[#00A862]" />
-                ) : (
-                  <AlertTriangle className="w-6 h-6 text-[#F04452]" />
-                )}
-                <span className={`text-[17px] font-extrabold ${isPass ? 'text-[#00874E]' : 'text-[#D32F2F]'}`}>
-                  {isPass ? '학점 취득 인정 (이수 · Pass)' : '미이수(I) 위험 · 보장지도 대상'}
-                </span>
-              </div>
-              <p className="text-[13px] text-[#333D4B] leading-relaxed">
-                {isPass
-                  ? '출석률 2/3 이상과 학업성취율 40% 이상을 모두 충족해 해당 과목의 학점을 정상 취득합니다.'
-                  : !attendancePass && !achievementPass
-                  ? '출석률과 학업성취율이 모두 기준 미만입니다. 학교의 최소 성취수준 보장지도(예방·보충 지도)와 출석 관리가 필요합니다.'
-                  : !attendancePass
-                  ? '학업성취율은 충족했으나 출석률(2/3 이상)이 부족합니다. 결석 관리 및 보충 이수 절차를 확인하세요.'
-                  : '출석률은 충족했으나 학업성취율 40% 미만입니다. 총론 Ⅲ-2-카에 따라 학교가 제공하는 최소 성취수준 보장지도(보충 지도)를 이수하면 학점을 취득할 수 있어요.'}
-              </p>
-            </div>
-          </div>
+          </SpotlightCard>
 
           {/* Right 7 cols: Searchable 17 Specialized Subject Groups */}
-          <div className="lg:col-span-7 toss-card p-6 sm:p-7">
+          <SpotlightCard
+            spotlightColor="rgba(49, 130, 246, 0.09)"
+            borderColor="rgba(49, 130, 246, 0.30)"
+            className="lg:col-span-7 toss-card p-6 sm:p-7"
+          >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
                 <div className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#00A862] mb-1">
@@ -301,7 +314,7 @@ export default function CreditAnalyzer() {
                 </button>
               )}
             </div>
-          </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>
